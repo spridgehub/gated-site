@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gated · UK analogue supercars, by the numbers</title>
+<title>Marqit · UK enthusiast cars, by the numbers</title>
 <meta name="description" content="A shared tracker of UK analogue supercars: Scuderia, F430 manual, 675LT, V12 Vantage, 997 and 991 GT3, R8 V10 manual. Asking prices, moves and view momentum, from the live adverts.">
 <meta name="theme-color" content="#0b1a14">
-<meta property="og:title" content="Gated · UK analogue supercars, by the numbers">
+<meta property="og:title" content="Marqit · UK enthusiast cars, by the numbers">
 <meta property="og:description" content="Asking prices, moves and view momentum for the UK's analogue supercars, from the live adverts.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
-/* Gated: the Posh On Paper layout in British Racing Green.
+/* Marqit (was Gated): the Posh On Paper layout in British Racing Green.
    Deep racing-green surfaces, cream ink, one brass accent, like a classic dealer brochure. Condensed scoreboard
    face for headlines and figures, an italic serif accent, tabular numbers because every price gets compared down
    a column. Borders only, 6px controls, 14px panels, pill buttons. Data colour stays in the family: brass means
@@ -416,7 +416,7 @@ td.trend{width:110px;min-width:90px}
 <div id="gate" role="main">
   <div class="glow"></div>
   <form class="gatebox" id="gateForm" autocomplete="on">
-    <a class="mark" aria-label="Gated"><span><b>GATED</b><i>by the numbers</i></span></a>
+    <a class="mark" aria-label="Marqit"><span><b>MARQIT</b><i>by the numbers</i></span></a>
     <h1>Private preview</h1>
     <p>UK analogue supercars, tracked from the live adverts. Sign in with the details you were given.</p>
     <label class="fl">Username<input name="username" id="gUser" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
@@ -429,7 +429,7 @@ td.trend{width:110px;min-width:90px}
 </div>
 
 <header class="nav"><div class="wrap">
-  <a class="mark" href="#top" aria-label="Gated home"><span><b>GATED</b><i>by the numbers</i></span></a>
+  <a class="mark" href="#top" aria-label="Marqit home"><span><b>MARQIT</b><i>by the numbers</i></span></a>
   <nav>
     <a href="#newlist">New</a><a href="#pricemap">Price map</a><a href="#heat">Heat</a><a href="#models">Models</a><a href="#outlook">Outlook</a><a href="#groups">Groups</a><a href="#cars">Cars</a>
     <button class="btn btn-accent" type="button" data-act="add">+ Add a car</button>
@@ -1219,7 +1219,7 @@ function start(d,who){
   scoreCars();renderHero();renderMovers();renderNewList();renderPriceMap();
   $("#nlMore").onclick=()=>{nlAll=!nlAll;renderNewList()};renderHeat();renderModels();renderOutlook();renderGroups();renderCars();
   $("#moreMovers").onclick=()=>{moversAll=!moversAll;renderMovers()};
-  $("#foot").textContent=`Gated · ${S.cars.length} cars tracked · signed in as ${who} · prices and views read from the live adverts each morning at 6:30. A blank means the advert does not show it.`;
+  $("#foot").textContent=`Marqit · ${S.cars.length} cars tracked · signed in as ${who} · prices and views read from the live adverts each morning at 6:30. A blank means the advert does not show it.`;
   if(deep)$("#cars").scrollIntoView();
 }
 

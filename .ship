@@ -1,5 +1,5 @@
-REPO=spridgehub/gated-site
+REPO=spridgehub/marqit
 BUILD=""
 BRANCH=main
 PAGES=/
-SITE=https://spridgehub.github.io/gated-site/
+SITE=https://spridgehub.github.io/marqit/
