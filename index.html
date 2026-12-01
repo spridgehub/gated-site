@@ -315,10 +315,25 @@ html.locked body>*:not(#gate):not(#tip){display:none!important}
 .schip.s-gone{border-color:var(--sold);color:var(--sold-ink)}
 tr.row-sold td,tr.row-gone td{opacity:.6}
 tr.row-sold td a,tr.row-gone td a{text-decoration:line-through}
+/* new listings, grouped by brand: one summary line each, open to see the cars */
+.nlg{border:1px solid var(--line);border-radius:12px;background:var(--deck);margin-bottom:8px;overflow:hidden}
+.nlg.open{border-color:var(--line-strong)}
+.nlh{width:100%;display:grid;grid-template-columns:14px auto auto 1fr auto auto;gap:12px;align-items:center;padding:14px 16px;background:none;border:0;color:var(--ink-1);font:inherit;text-align:left;cursor:pointer}
+.nlh:hover{background:var(--deck-up)}
+.nlh .tw{color:var(--ink-4);font-size:10px;transition:transform .2s var(--ease-out)}
+.nlg.open .nlh .tw{transform:rotate(90deg)}
+.nlh .bn{font:700 22px/1 var(--font-head);text-transform:uppercase;letter-spacing:.02em}
+.nlh .ct{font:700 13px/1 var(--font-head);letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:var(--on-accent);border-radius:var(--r-pill);padding:4px 9px}
+.nlh .ms{font-size:13px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.nlh .pr{font:700 17px/1 var(--font-head);white-space:nowrap}
+.nlh .nw{font-size:12px;color:var(--ink-4);white-space:nowrap;min-width:52px;text-align:right}
+.nlrows{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:8px;padding:0 12px 12px}
+.nlrows .linkbtn{grid-column:1/-1;justify-self:start}
+.nlist{display:block}
 /* new listings: newest adverts first, each with a direct link to the original advert */
 #newlist{order:3}
 #pricemap{order:4}
-.nlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:10px}
+.nlist{display:block}
 .nl{display:grid;grid-template-columns:62px 1fr auto;gap:4px 16px;align-items:center;padding:12px 16px}
 .nl .age{grid-row:span 2;text-align:center;border-right:1px solid var(--line);padding-right:12px}
 .nl .age b{display:block;font:700 26px/1 var(--font-head);color:var(--accent-ink)}
@@ -359,7 +374,8 @@ td.trend{width:110px;min-width:90px}
 @media (max-width:760px){
   /* phones: movers, then the price map, then search and the rest; everything a size down */
   #today{order:-3;padding-top:18px} #newlist{order:-2;padding-top:30px} #pricemap{order:-1;padding-top:30px}
-  .nlist{grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--deck)}
+  .nlh{grid-template-columns:12px auto auto 1fr auto;gap:8px;padding:11px 12px} .nlh .bn{font-size:18px} .nlh .ms,.nlh .nw{display:none} .nlh .pr{font-size:15px}
+  .nlrows{grid-template-columns:1fr;gap:0;padding:0} .nlrows .linkbtn{margin:8px 12px}
   .nl{grid-template-columns:48px 1fr auto;gap:2px 10px;padding:10px 12px;border:0;border-radius:0;border-bottom:1px solid var(--line);background:none}
   .nl:last-child{border-bottom:0} .nl .age{padding-right:8px} .nl .age b{font-size:20px} .nl .nm{font-size:16px} .nl .rt b{font-size:18px} .nl .rt .btn{padding:6px 10px;font-size:12px} .nl .meta{font-size:12px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   section{padding-top:44px}
@@ -867,22 +883,52 @@ addEventListener("scroll",()=>{if(spPinned){spOut(spPinned);spPinned=null}},{pas
 let nlDays=7, nlAll=false;
 const sourceOf=u=>{try{const h=new URL(u).hostname.replace(/^www\./,"");return h.includes("pistonheads")?"PistonHeads":h.includes("autotrader")?"AutoTrader":h.includes("collectingcars")?"Collecting Cars":h.includes("carandclassic")?"Car & Classic":h.split(".")[0]}catch(e){return ""}};
 // when the advert went up: the site's own date if we have it, otherwise the day the tracker first saw it (not the baseline day)
-function listedDay(c){const base=S.cars.map(x=>x.firstSeen).sort()[0];return c.listed_at?c.listed_at.slice(0,10):c.firstSeen!==base?c.firstSeen:null}
-function renderNewList(){
-  const L=S.cars.filter(c=>live(c)).map(c=>({c,d:listedDay(c)})).filter(x=>x.d&&diffDays(x.d,S.today)<=nlDays).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(b.c.price||0)-(a.c.price||0));
-  const lim=matchMedia("(max-width:760px)").matches?5:10, show=nlAll?L:L.slice(0,lim);
-  const ago=d=>{const n=diffDays(d,S.today);return n<=0?["Today",""]:n===1?["1","day"]:[String(n),"days"]};
-  const bySec={};L.forEach(x=>bySec[x.c.sector]=(bySec[x.c.sector]||0)+1);
-  const top=Object.entries(bySec).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([s,n])=>`${n} ${h(s.replace(/^(Ferrari|Porsche|McLaren|Audi|Aston Martin|BMW|Mercedes-AMG|Jaguar) /,""))}`).join(", ");
-  $("#nlHead").innerHTML=L.length?`<b>${L.length} car${L.length>1?"s":""}</b> listed in the last ${nlDays} days${top?`: ${top}`:""}. Each one links straight to the original advert.`:`No new adverts in the last ${nlDays} days. Try a longer window.`;
-  $("#nlList").innerHTML=show.map(({c,d})=>{const [n,u]=ago(d);return `<div class="panel nl">
-    <div class="age"><b>${n}</b><span>${u||"&nbsp;"}</span></div>
+// A car with no advert date (AutoTrader doesn't publish one) that was picked up on the day its model was first
+// swept is back-catalogue, not a new listing; later finds are dated by the day the sweep first saw them.
+function listedDay(c){
+  if(c.listed_at)return c.listed_at.slice(0,10);
+  const first=S.cars.filter(x=>x.sector===c.sector).map(x=>x.firstSeen).sort()[0], base=S.cars.map(x=>x.firstSeen).sort()[0];
+  return c.firstSeen===base||c.firstSeen===first?null:c.firstSeen;
+}
+const BRANDS=["Mercedes-AMG","Aston Martin","Ferrari","McLaren","Porsche","Audi","BMW","Jaguar"];
+const brandOf=sector=>BRANDS.find(b=>sector.startsWith(b))||"Other";
+const modelOf=sector=>sector.replace(new RegExp("^("+BRANDS.join("|")+") "),"");
+let nlOpen=new Set(), nlFull=new Set();
+function nlRow({c,d}){const n=diffDays(d,S.today),[big,u]=n<=0?["Today",""]:n===1?["1","day"]:[String(n),"days"];return `<div class="panel nl">
+    <div class="age"><b>${big}</b><span>${u||"&nbsp;"}</span></div>
     <div class="nm"><a href="${h(c.url)}" target="_blank" rel="noopener">${h(c.name)}</a></div>
     <div class="rt"><b>${c.price?gbp(c.price):"POA"}</b><a class="btn btn-accent btn-sm" href="${h(c.url)}" target="_blank" rel="noopener">View advert ↗</a></div>
-    <div class="meta"><span class="src">${h(sourceOf(c.url))}</span>${[c.sector.replace(/^(Ferrari|Porsche|McLaren|Audi|Aston Martin|BMW|Mercedes-AMG|Jaguar) /,""),c.mileage!=null?c.mileage.toLocaleString("en-GB")+" mi":null,[c.seller,c.location].filter(Boolean).join(", "),"listed "+fmtD(d)].filter(Boolean).map(h).join(" · ")}${c.status==="reserved"?' · <span class="badge reserved">reserved</span>':""}</div>
-  </div>`}).join("")||`<div class="muted">Nothing new in this window.</div>`;
-  $("#nlMore").hidden=L.length<=lim;$("#nlMore").textContent=nlAll?"Show fewer":`Show all ${L.length}`;
+    <div class="meta"><span class="src">${h(sourceOf(c.url))}</span>${[modelOf(c.sector),c.mileage!=null?c.mileage.toLocaleString("en-GB")+" mi":null,[c.seller,c.location].filter(Boolean).join(", "),"listed "+fmtD(d)].filter(Boolean).map(h).join(" · ")}${c.status==="reserved"?' · <span class="badge reserved">reserved</span>':""}</div>
+  </div>`}
+// new listings grouped by brand: one summary line per brand (count, newest, price range, models), tap to open;
+// an open brand shows its 3 newest with "show all" for the rest
+function renderNewList(){
+  const L=S.cars.filter(c=>live(c)).map(c=>({c,d:listedDay(c)})).filter(x=>x.d&&diffDays(x.d,S.today)<=nlDays).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(b.c.price||0)-(a.c.price||0));
+  const G={};L.forEach(x=>(G[brandOf(x.c.sector)]??=[]).push(x));
+  const groups=Object.entries(G).sort((a,b)=>a[1][0].d<b[1][0].d?1:a[1][0].d>b[1][0].d?-1:b[1].length-a[1].length);
+  $("#nlHead").innerHTML=L.length?`<b>${L.length} car${L.length>1?"s":""}</b> listed in the last ${nlDays} days across ${groups.length} brand${groups.length>1?"s":""}. Tap a brand to see its cars; each links straight to the advert.`:`No new adverts in the last ${nlDays} days. Try a longer window.`;
+  if(groups.length===1)nlOpen.add(groups[0][0]);
+  $("#nlList").innerHTML=groups.map(([brand,xs])=>{
+    const open=nlOpen.has(brand), pr=xs.map(x=>x.c.price).filter(Boolean), newest=diffDays(xs[0].d,S.today);
+    const models={};xs.forEach(x=>{const m=modelOf(x.c.sector);models[m]=(models[m]||0)+1});
+    const shown=open?(nlFull.has(brand)?xs:xs.slice(0,3)):[];
+    return `<div class="nlg${open?" open":""}">
+      <button class="nlh" type="button" data-nlb="${h(brand)}" aria-expanded="${open}">
+        <span class="tw">▶</span><span class="bn">${h(brand)}</span><span class="ct">${xs.length} new</span>
+        <span class="ms">${Object.entries(models).sort((a,b)=>b[1]-a[1]).map(([m,n])=>`${h(m)}${n>1?" ×"+n:""}`).join(" · ")}</span>
+        <span class="pr">${pr.length?(pr.length>1&&Math.min(...pr)!==Math.max(...pr)?`${gbpk(Math.min(...pr))}–${gbpk(Math.max(...pr))}`:gbpk(pr[0])):"POA"}</span>
+        <span class="nw">${newest<=0?"today":newest===1?"1 day":newest+" days"}</span>
+      </button>
+      ${open?`<div class="nlrows">${shown.map(nlRow).join("")}${xs.length>3?`<button class="linkbtn" type="button" data-nlfull="${h(brand)}">${nlFull.has(brand)?"Show fewer":`Show all ${xs.length} ${h(brand)}`}</button>`:""}</div>`:""}
+    </div>`}).join("")||`<div class="muted">Nothing new in this window.</div>`;
+  $("#nlMore").hidden=true;
 }
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-nlb],[data-nlfull]");if(!t)return;
+  if(t.dataset.nlb){const b=t.dataset.nlb;nlOpen.has(b)?nlOpen.delete(b):nlOpen.add(b)}
+  else{const b=t.dataset.nlfull;nlFull.has(b)?nlFull.delete(b):nlFull.add(b)}
+  renderNewList();
+});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-nl]");if(!b)return;nlDays=+b.dataset.nl;nlAll=false;$$("#nlDays button").forEach(x=>x.classList.toggle("on",x===b));renderNewList()});
 
 /* ---------- price map ---------- */
