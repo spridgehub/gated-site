@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Marqit · find the one you dreamed of</title>
+<title>Marqit · Find. Track. Buy.</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b1a14">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -85,11 +85,21 @@ nav.top .links a{font:500 14px/1 var(--font-ui);color:var(--ink-2);text-decorati
 .hero .search input::placeholder{color:var(--ink-4)}
 .hero .now{position:absolute;right:24px;bottom:70px;z-index:2;text-align:right;font-size:12.5px;color:var(--ink-3);max-width:260px}
 .hero .now b{display:block;color:var(--ink-1);font:700 15px/1.2 var(--font-head);letter-spacing:.04em;text-transform:uppercase}
-@media (max-width:820px){.hero .now{display:none}.hero .wrap{padding-bottom:40px}}
+@media (max-width:820px){.hero .now{display:none}.hero .wrap{padding-bottom:36px}
+  .hero{height:auto;min-height:100svh;padding-top:96px}
+  .hero h1{font-size:clamp(46px,14vw,72px);margin-top:12px}
+  .hero p.lede{font-size:15.5px;margin-top:14px}
+  .hero .search{margin-top:18px} .hero .ctas{margin-top:16px;gap:8px} .hero .ctas .btn{padding:10px 14px;font-size:13.5px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:22px} .stats div b{font-size:28px}
+  .tiles{grid-template-columns:1fr 1fr;gap:10px} .tile{aspect-ratio:1/1.15} .tile .cap{left:12px;right:12px;bottom:10px} .tile .cap .head{font-size:20px} .tile .cap .n{font-size:11.5px;flex-direction:column;gap:2px}
+  .garages{grid-template-columns:1fr} .garage{min-height:260px} .garage .cap .head{font-size:28px}
+  section.s{padding-top:64px}}
 .stats{display:flex;gap:36px;flex-wrap:wrap;margin-top:34px}
 .stats div b{display:block;font:700 36px/1 var(--font-head)}
 .stats div span{font-size:12.5px;color:var(--ink-3)}
 
+.slogan{font:700 clamp(18px,2vw,24px)/1 var(--font-head);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-1)}
+.slogan em{font-style:normal;color:var(--accent)}
 /* brand marquee */
 .marquee{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .marquee .track{display:flex;gap:56px;width:max-content;animation:mq 46s linear infinite}
@@ -203,6 +213,12 @@ section.s{padding:96px 0 0}
 .ov .x{position:absolute;top:16px;right:18px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid var(--line-strong);background:rgb(7 18 13 / .7);cursor:pointer;font-size:20px;color:var(--ink-1)}
 footer{border-top:1px solid var(--line);margin-top:110px;padding:30px 0 50px;color:var(--ink-4);font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media (max-width:820px){
+  .tiles{grid-template-columns:1fr 1fr;gap:10px} .tile{aspect-ratio:1/1.15} .tile .cap{left:12px;right:12px;bottom:10px} .tile .cap .head{font-size:20px} .tile .cap .n{font-size:11.5px;flex-direction:column;gap:2px}
+  .garages{grid-template-columns:1fr} .garage{min-height:260px} .garage .cap .head{font-size:28px}
+  .stats{display:grid;grid-template-columns:repeat(4,auto);gap:10px 16px;margin-top:20px} .stats div b{font-size:24px} .stats div span{font-size:11px}
+  .grid{grid-template-columns:1fr 1fr;gap:10px} .car .nm{font-size:16px} .car .pr b{font-size:21px} .car .pr span{display:none} .car .bd{padding:10px 12px 12px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero .media iframe{display:none}}
 </style>
 </head>
@@ -211,6 +227,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <form class="gatebox" id="gateForm" autocomplete="on">
     <a class="mark"><span><b>MARQIT</b><i>by the numbers</i></span></a>
     <h1 class="head">Private preview</h1>
+    <div class="slogan" style="font-size:20px">Find. <em>Track.</em> Buy.</div>
     <p>The cars you've been searching for, the ones you dreamed of, tracked from the live adverts. Sign in with the details you were given.</p>
     <label class="fl">Username<input id="gUser" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
     <label class="fl">Password<input id="gPass" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required></label>
@@ -232,7 +249,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <header class="hero" id="top">
   <div class="media" id="heroMedia"></div>
   <div class="wrap">
-    <div class="kick" id="heroKick">Private preview</div>
+    <div class="slogan reveal">Find. <em>Track.</em> Buy.</div>
+    <div class="kick" id="heroKick" style="margin-top:14px">Private preview</div>
     <h1 class="head reveal">Find the one<span class="serif">you've been dreaming of</span></h1>
     <p class="lede reveal">Every Scuderia, gated manual, GT3 and M3 for sale in the UK, gathered from the live adverts each morning, filmed, priced and watched for you.</p>
     <form class="search reveal" id="heroSearch"><input id="q" type="search" placeholder="Search: 16M, CSL, RS 4.0, SVR, Napier Green…" autocomplete="off"><button class="btn btn-accent" type="submit">Search</button></form>
@@ -341,7 +359,7 @@ function hero(){
   const pick=all[Math.floor(Math.random()*all.length)];
   const still=MODELS.find(m=>m.s===pick?.s)?.photo||MODELS.find(m=>m.photo)?.photo;
   $("#heroMedia").innerHTML=(still?`<div class="still" style="background-image:url('${h(still)}')"></div>`:"")+
-    (pick&&!matchMedia("(prefers-reduced-motion:reduce)").matches?`<iframe id="heroVid" title="Background film" allow="autoplay; encrypted-media" src="${ytEmbed(pick.id,`&autoplay=1&mute=1&controls=0&loop=1&playlist=${pick.id}&disablekb=1&start=75`)}"></iframe>`:"");
+    (pick&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&!matchMedia("(max-width:820px)").matches?`<iframe id="heroVid" title="Background film" allow="autoplay; encrypted-media" src="${ytEmbed(pick.id,`&autoplay=1&mute=1&controls=0&loop=1&playlist=${pick.id}&disablekb=1&start=75`)}"></iframe>`:"");
   const v=$("#heroVid");if(v)v.addEventListener("load",()=>setTimeout(()=>{v.classList.add("on");$("#heroMedia").classList.add("playing")},900));
   if(pick)$("#nowPlaying").innerHTML=`<b>${h(modelOf(pick.s))}</b>${h(pick.channel)} · curated by ${h(pick.curated_by)}`;
   const L=S.cars.filter(c=>c.live), nw=L.filter(c=>c.listed&&diff(c.listed,S.today)<=7).length;
