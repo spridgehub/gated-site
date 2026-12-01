@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en-GB" class="locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marqit · find the one you dreamed of</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1a14">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/* Marqit v2: a cinematic, media-led layout (moving pictures first, numbers second) in the Marqit design:
+   racing-green surfaces, cream ink, one brass accent, DIN Condensed headlines and figures, Georgia italic accents.
+   Status colours stay data only: green live, red sold. Motion is slow and calm, and switches off for reduced motion. */
+:root{
+  --font-ui:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
+  --font-head:"DIN Condensed","Barlow Condensed","Oswald","Arial Narrow",sans-serif;
+  --font-serif:Georgia,"Times New Roman",serif;
+  --ground:#0b1a14; --deck:#11251c; --deck-up:#173126; --pit:#07120d;
+  --line:rgb(243 236 217 / .08); --line-strong:rgb(243 236 217 / .16);
+  --ink-1:#f3ecd9; --ink-2:#d6cdb5; --ink-3:#a39a82; --ink-4:#857e69;
+  --accent:#c9a24a; --accent-ink:#dbb865; --accent-deep:#a8842f; --on-accent:#0b1a14;
+  --pale:#a9bfae; --live:#3fcf7a; --sold:#e5484d;
+  --r:14px; --pill:999px; --ease:cubic-bezier(.23,1,.32,1); --wrap:1320px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink-1);font:16px/1.55 var(--font-ui);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;overflow-x:clip}
+a{color:inherit} img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.head{font-family:var(--font-head);font-weight:700;letter-spacing:.01em;line-height:.92;text-transform:uppercase;margin:0}
+.serif{font-family:var(--font-serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;color:var(--accent)}
+.kick{font:700 13px/1 var(--font-head);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink)}
+.muted{color:var(--ink-3)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:var(--pill);font:600 14.5px/1 var(--font-ui);text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .2s var(--ease),background .2s,border-color .2s}
+.btn:active{transform:scale(.97)}
+.btn-accent{background:var(--accent);color:var(--on-accent)} .btn-accent:hover{background:var(--accent-ink)}
+.btn-ghost{background:rgb(11 26 20 / .35);border:1px solid var(--line-strong);backdrop-filter:blur(8px)} .btn-ghost:hover{border-color:var(--ink-2)}
+.btn-sm{padding:8px 14px;font-size:13px}
+
+/* sign-in gate */
+#gate{display:none}
+html.locked #gate{display:grid;min-height:100vh;place-items:center;padding:24px;background:radial-gradient(900px 600px at 70% -10%,rgb(201 162 74 / .14),transparent 60%),var(--ground)}
+html.locked body>*:not(#gate):not(#tip){display:none!important}
+.gatebox{width:min(420px,100%);display:grid;gap:14px;background:var(--deck);border:1px solid var(--line-strong);border-radius:var(--r);padding:28px}
+.gatebox .head{font-size:44px}
+.gatebox p{margin:0;color:var(--ink-3);font-size:14.5px}
+.fl{display:grid;gap:5px;font:700 12px/1 var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.fl input,.fl select{font:400 15px/1.3 var(--font-ui);color:var(--ink-1);background:var(--pit);border:1px solid var(--line-strong);border-radius:8px;padding:11px 12px;width:100%;text-transform:none;letter-spacing:0}
+.fl input:focus,.fl select:focus{outline:0;border-color:var(--accent)}
+.keep{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink-2)} .keep input{accent-color:var(--accent);width:16px;height:16px}
+.err{color:var(--sold);font-size:13.5px;min-height:1em}
+
+/* nav */
+.mark{display:inline-flex;flex-direction:column;gap:4px;text-decoration:none;line-height:1}
+.mark span{display:flex;align-items:baseline}
+.mark b{font:700 22px/1 var(--font-head);letter-spacing:.08em}
+.mark i{font:italic 400 15px/1 var(--font-serif);color:var(--accent);margin-left:6px}
+.mark::after{content:"";height:2px;background:var(--accent);border-radius:2px}
+nav.top{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.top.solid{background:color-mix(in srgb,var(--ground) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+nav.top .wrap{height:66px;display:flex;align-items:center;gap:26px}
+nav.top .links{margin-left:auto;display:flex;gap:24px;align-items:center}
+nav.top .links a{font:500 14px/1 var(--font-ui);color:var(--ink-2);text-decoration:none} nav.top .links a:hover{color:var(--ink-1)}
+@media (max-width:820px){nav.top .links a{display:none}}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;display:flex;align-items:flex-end}
+.hero .media{position:absolute;inset:0;background:#000}
+.hero .media iframe{position:absolute;top:50%;left:50%;width:177.78vh;height:56.25vw;min-width:100%;min-height:100%;transform:translate(-50%,-50%) scale(1.12);border:0;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
+.hero .media iframe.on{opacity:.62}
+.hero .media iframe.on~.still,.hero .media.playing .still{opacity:0;transition:opacity 1.6s ease}
+.hero .media .still{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.5;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.05) translate(0,0)}to{transform:scale(1.18) translate(-2%,-2%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(11 26 20 / .55) 0%,rgb(11 26 20 / .15) 35%,rgb(11 26 20 / .7) 72%,var(--ground) 100%),radial-gradient(1000px 500px at 15% 90%,rgb(11 26 20 / .8),transparent 70%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:64px}
+.hero h1{font-size:clamp(56px,10vw,148px);margin-top:18px}
+.hero h1 .serif{display:block;font-size:.42em;line-height:1.15;margin-top:.1em}
+.hero p.lede{max-width:600px;color:var(--ink-2);font-size:clamp(16px,1.6vw,19px);margin:22px 0 0}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .search{display:flex;align-items:center;gap:10px;margin-top:26px;max-width:640px;background:rgb(7 18 13 / .7);border:1px solid var(--line-strong);border-radius:var(--pill);padding:6px 6px 6px 20px;backdrop-filter:blur(10px)}
+.hero .search:focus-within{border-color:var(--accent)}
+.hero .search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink-1);font:500 17px/1 var(--font-ui);padding:10px 0}
+.hero .search input::placeholder{color:var(--ink-4)}
+.hero .now{position:absolute;right:24px;bottom:70px;z-index:2;text-align:right;font-size:12.5px;color:var(--ink-3);max-width:260px}
+.hero .now b{display:block;color:var(--ink-1);font:700 15px/1.2 var(--font-head);letter-spacing:.04em;text-transform:uppercase}
+@media (max-width:820px){.hero .now{display:none}.hero .wrap{padding-bottom:40px}}
+.stats{display:flex;gap:36px;flex-wrap:wrap;margin-top:34px}
+.stats div b{display:block;font:700 36px/1 var(--font-head)}
+.stats div span{font-size:12.5px;color:var(--ink-3)}
+
+/* brand marquee */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee .track{display:flex;gap:56px;width:max-content;animation:mq 46s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.marquee span{font:700 28px/1 var(--font-head);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);white-space:nowrap}
+.marquee span b{color:var(--accent);font-size:16px;vertical-align:super;margin-left:6px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section.s{padding:96px 0 0}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.sh .head{font-size:clamp(40px,5.4vw,72px)}
+.sh p{margin:10px 0 0;color:var(--ink-3);max-width:560px}
+.rule{width:56px;height:2px;background:var(--accent);border-radius:2px;margin-bottom:16px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* horizontal rows */
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,24%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:var(--deck-up) transparent}
+.row>*{scroll-snap-align:start}
+@media (max-width:820px){.row{grid-auto-columns:78%}}
+.arrows{display:flex;gap:8px}
+.arrows button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line-strong);background:none;cursor:pointer;color:var(--ink-2)}
+.arrows button:hover{border-color:var(--accent);color:var(--ink-1)}
+
+/* reel cards: still until hovered (desktop) or tapped */
+.reel{position:relative;aspect-ratio:16/10;border-radius:var(--r);overflow:hidden;background:var(--pit);cursor:pointer;border:1px solid var(--line)}
+.reel img,.reel iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.reel img{transition:transform 1.4s var(--ease),opacity .4s}
+.reel:hover img{transform:scale(1.06)}
+.reel iframe{pointer-events:none;transform:scale(1.35)}
+.reel .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgb(7 18 13 / .92))}
+.reel .cap{position:absolute;left:16px;right:16px;bottom:14px}
+.reel .cap .head{font-size:24px}
+.reel .cap small{display:block;color:var(--ink-3);font-size:12.5px;margin-top:4px}
+.reel .play{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:rgb(7 18 13 / .6);border:1px solid var(--line-strong);display:grid;place-items:center;backdrop-filter:blur(6px)}
+.reel .play::before{content:"";border-left:12px solid var(--ink-1);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.reel .forsale{position:absolute;top:14px;left:14px;font:700 12px/1 var(--font-head);letter-spacing:.1em;text-transform:uppercase;background:var(--accent);color:var(--on-accent);border-radius:var(--pill);padding:5px 10px}
+
+/* car cards */
+.car{display:block;text-decoration:none;border-radius:var(--r);overflow:hidden;background:var(--deck);border:1px solid var(--line);transition:border-color .3s,transform .4s var(--ease)}
+.car:hover{border-color:var(--line-strong);transform:translateY(-4px)}
+.car .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--pit)}
+.car .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.car:hover .ph img{transform:scale(1.07)}
+.car .ph .tags{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:6px;justify-content:space-between}
+.tag{font:700 11.5px/1 var(--font-head);letter-spacing:.1em;text-transform:uppercase;border-radius:var(--pill);padding:5px 9px;background:rgb(7 18 13 / .7);backdrop-filter:blur(6px);border:1px solid var(--line-strong)}
+.tag.new{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.tag.live{color:var(--live);border-color:color-mix(in srgb,var(--live) 50%,transparent)} .tag.live::before{content:"● "}
+.tag.sold{background:var(--sold);border-color:var(--sold)}
+.tag.cut{color:var(--pale)} .tag.up{color:var(--accent-ink)}
+.car .bd{padding:14px 16px 16px;display:grid;gap:4px}
+.car .md{font:700 12px/1 var(--font-head);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
+.car .nm{font:700 20px/1.08 var(--font-head);letter-spacing:.01em}
+.car .mt{font-size:13px;color:var(--ink-3)}
+.car .pr{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:6px}
+.car .pr b{font:700 28px/1 var(--font-head)}
+.car .pr span{font-size:12.5px;color:var(--ink-4)}
+/* no photo yet: a drawn plate in the brand, not an empty box */
+.plate{position:absolute;inset:0;display:grid;place-items:center;background:repeating-linear-gradient(135deg,var(--deck) 0 14px,var(--pit) 14px 28px)}
+.plate span{font:700 30px/1 var(--font-head);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-4);text-align:center;padding:0 16px}
+
+/* dream garages */
+.garages{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:18px}
+.garage{position:relative;border-radius:18px;overflow:hidden;min-height:340px;cursor:pointer;border:1px solid var(--line);background:var(--pit)}
+.garage .mosaic{position:absolute;inset:0;display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px}
+.garage .mosaic>*{position:relative;overflow:hidden;background:var(--deck)}
+.garage .mosaic>*:first-child{grid-row:span 2}
+.garage .mosaic img{width:100%;height:100%;object-fit:cover;transition:transform 2.2s var(--ease)}
+.garage:hover .mosaic img{transform:scale(1.08)}
+.garage .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgb(7 18 13 / .1),rgb(7 18 13 / .94) 78%)}
+.garage .cap{position:absolute;left:22px;right:22px;bottom:20px}
+.garage .cap .head{font-size:36px}
+.garage .cap p{margin:6px 0 0;color:var(--ink-2);font-size:14px}
+.garage .cap .by{font:italic 15px/1 var(--font-serif);color:var(--accent);margin-top:10px}
+.garage .cap .nums{display:flex;gap:18px;margin-top:12px;font-size:12.5px;color:var(--ink-3)}
+.garage .cap .nums b{display:block;font:700 20px/1 var(--font-head);color:var(--ink-1)}
+
+/* explore tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tile{position:relative;aspect-ratio:1/1.05;border-radius:var(--r);overflow:hidden;cursor:pointer;border:1px solid var(--line);background:var(--pit);text-align:left;padding:0}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.8s var(--ease),filter .6s;filter:saturate(.85) brightness(.8)}
+.tile:hover img{transform:scale(1.08);filter:saturate(1) brightness(.95)}
+.tile .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgb(7 18 13 / .95))}
+.tile .cap{position:absolute;left:16px;right:16px;bottom:14px}
+.tile .cap small{font:700 11.5px/1 var(--font-head);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+.tile .cap .head{font-size:28px;margin-top:6px}
+.tile .cap .n{display:flex;justify-content:space-between;margin-top:8px;font-size:12.5px;color:var(--ink-3)}
+.tile .cap .n b{color:var(--ink-1);font:700 16px/1 var(--font-head)}
+.tile .rb{position:absolute;top:12px;right:12px}
+
+/* dream list */
+.dream{display:grid;grid-template-columns:360px 1fr;gap:22px;align-items:start}
+@media (max-width:900px){.dream{grid-template-columns:1fr}}
+.panel{background:var(--deck);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line-strong);border-radius:var(--pill);padding:6px 11px;font-size:13px;color:var(--ink-2);cursor:pointer}
+.chips label:has(input:checked){background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.chips input{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.banner{border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:var(--r);padding:12px 16px;margin-bottom:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+
+/* overlays: video lightbox and model sheet */
+.ov{position:fixed;inset:0;z-index:60;background:rgb(3 9 6 / .86);backdrop-filter:blur(6px);display:grid;place-items:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .35s}
+.ov.on{opacity:1;pointer-events:auto}
+.ov .box{width:min(1100px,100%);max-height:92vh;overflow:auto;background:var(--ground);border:1px solid var(--line-strong);border-radius:18px;transform:translateY(16px) scale(.98);transition:transform .45s var(--ease)}
+.ov.on .box{transform:none}
+.ov .vid{position:relative;aspect-ratio:16/9;background:#000}
+.ov .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ov .bx{padding:22px 24px 26px}
+.ov .x{position:absolute;top:16px;right:18px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid var(--line-strong);background:rgb(7 18 13 / .7);cursor:pointer;font-size:20px;color:var(--ink-1)}
+footer{border-top:1px solid var(--line);margin-top:110px;padding:30px 0 50px;color:var(--ink-4);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero .media iframe{display:none}}
+</style>
+</head>
+<body>
+<div id="gate">
+  <form class="gatebox" id="gateForm" autocomplete="on">
+    <a class="mark"><span><b>MARQIT</b><i>by the numbers</i></span></a>
+    <h1 class="head">Private preview</h1>
+    <p>The cars you've been searching for, the ones you dreamed of, tracked from the live adverts. Sign in with the details you were given.</p>
+    <label class="fl">Username<input id="gUser" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label class="fl">Password<input id="gPass" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required></label>
+    <label class="keep"><input type="checkbox" id="gKeep" checked> Keep me signed in on this device</label>
+    <button class="btn btn-accent" id="gGo" type="submit" style="justify-content:center">Sign in</button>
+    <div class="err" id="gErr" role="alert"></div>
+  </form>
+</div>
+
+<nav class="top" id="nav"><div class="wrap">
+  <a class="mark" href="#top"><span><b>MARQIT</b><i>by the numbers</i></span></a>
+  <div class="links">
+    <a href="#garages">Dream garages</a><a href="#reels">Reels</a><a href="#landed">Just landed</a><a href="#explore">Explore</a><a href="#dream">My dream list</a>
+    <a href="index.html" title="The full tracker: prices, heat, outlook">Tracker</a>
+    <button class="btn btn-ghost btn-sm" id="signOut" type="button">Sign out</button>
+  </div>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="media" id="heroMedia"></div>
+  <div class="wrap">
+    <div class="kick" id="heroKick">Private preview</div>
+    <h1 class="head reveal">Find the one<span class="serif">you've been dreaming of</span></h1>
+    <p class="lede reveal">Every Scuderia, gated manual, GT3 and M3 for sale in the UK, gathered from the live adverts each morning, filmed, priced and watched for you.</p>
+    <form class="search reveal" id="heroSearch"><input id="q" type="search" placeholder="Search: 16M, CSL, RS 4.0, SVR, Napier Green…" autocomplete="off"><button class="btn btn-accent" type="submit">Search</button></form>
+    <div class="ctas reveal"><a class="btn btn-ghost" href="#dream">Build my dream list</a><a class="btn btn-ghost" href="#reels">Watch the reels</a></div>
+    <div class="stats reveal" id="stats"></div>
+  </div>
+  <div class="now" id="nowPlaying"></div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="brands"></div></div>
+
+<section class="s" id="garages"><div class="wrap">
+  <div class="sh reveal"><div><div class="rule"></div><h2 class="head">Dream garages</h2><p>Collections curated by the crew: the cars each of us would park at home if money were no object.</p></div></div>
+  <div class="garages" id="garageGrid"></div>
+</div></section>
+
+<section class="s" id="reels"><div class="wrap">
+  <div class="sh reveal"><div><div class="rule"></div><h2 class="head">Reels</h2><p>Hand-picked films of the cars on the list. Hover to preview, tap to watch with sound, then jump to the ones for sale.</p></div>
+    <div class="arrows"><button type="button" data-scroll="reelRow" data-d="-1" aria-label="Back">←</button><button type="button" data-scroll="reelRow" data-d="1" aria-label="Forward">→</button></div></div>
+  <div class="row" id="reelRow"></div>
+</div></section>
+
+<section class="s" id="landed"><div class="wrap">
+  <div class="sh reveal"><div><div class="rule"></div><h2 class="head">Just landed</h2><p id="landedSub"></p></div>
+    <div class="arrows"><button type="button" data-scroll="landedRow" data-d="-1" aria-label="Back">←</button><button type="button" data-scroll="landedRow" data-d="1" aria-label="Forward">→</button></div></div>
+  <div class="row" id="landedRow"></div>
+</div></section>
+
+<section class="s" id="explore"><div class="wrap">
+  <div class="sh reveal"><div><div class="rule"></div><h2 class="head">Explore</h2><p id="exploreSub">Every model we watch. Tap one for its film, its price range and every car for sale.</p></div></div>
+  <div class="tiles" id="tileGrid"></div>
+  <div id="searchResults" hidden style="margin-top:22px"><div class="sh" style="margin-bottom:14px"><h3 class="head" style="font-size:34px" id="srTitle"></h3><button class="btn btn-ghost btn-sm" id="srClear" type="button">Clear search</button></div><div class="grid" id="srGrid"></div></div>
+</div></section>
+
+<section class="s" id="dream"><div class="wrap">
+  <div class="sh reveal"><div><div class="rule"></div><h2 class="head">My dream list</h2><p>Tell Marqit what you're hunting for. It's saved on this device, and you can share it with a link so the crew can see your dream garage.</p></div></div>
+  <div id="sharedBanner"></div>
+  <div class="dream">
+    <form class="panel" id="dreamForm" style="display:grid;gap:14px">
+      <div class="fl">The cars I'm after<div class="chips" id="dreamModels" style="margin-top:6px"></div></div>
+      <label class="fl">Up to (£)<input id="dBudget" inputmode="numeric" placeholder="any"></label>
+      <label class="fl">Miles up to<input id="dMiles" inputmode="numeric" placeholder="any"></label>
+      <label class="fl">My name, for sharing<input id="dName" maxlength="30" placeholder="e.g. Tom"></label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-accent" type="submit">Save my dream list</button><button class="btn btn-ghost" id="dShare" type="button">Copy share link</button></div>
+      <div class="muted" id="dMsg" style="font-size:13px"></div>
+    </form>
+    <div><div class="muted" id="dreamCount" style="margin-bottom:12px"></div><div class="grid" id="dreamGrid"></div></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span id="foot"></span><span><a href="index.html">Open the full tracker</a></span></div></footer>
+
+<div class="ov" id="ov"><div class="box" role="dialog" aria-modal="true"><button class="x" id="ovX" type="button" aria-label="Close">×</button><div id="ovBody"></div></div></div>
+
+<script src="unlock.js"></script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const h=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const gbp=n=>n==null?"POA":"£"+Math.round(n).toLocaleString("en-GB");
+const gbpk=n=>n==null?"POA":n>=1e6?"£"+(n/1e6).toFixed(2)+"m":"£"+Math.round(n/1000)+"k";
+const pct=n=>n==null?"":(n>0?"+":"−")+Math.abs(n*100).toFixed(1)+"%";
+const DAY=864e5, at=d=>new Date(d+"T12:00:00Z"), diff=(a,b)=>Math.round((at(b)-at(a))/DAY);
+const BRANDS=["Mercedes-AMG","Aston Martin","Ferrari","McLaren","Porsche","Audi","BMW","Jaguar"];
+const brandOf=s=>BRANDS.find(b=>s.startsWith(b))||"Other", modelOf=s=>s.replace(new RegExp("^("+BRANDS.join("|")+") "),"");
+const ytThumb=id=>`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const ytEmbed=(id,o="")=>`https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&playsinline=1${o}`;
+let S, MODELS=[];
+
+/* ---------- data ---------- */
+function prep(d){
+  S=d;
+  const base=S.cars.map(c=>(c.snaps[0]?.day)||c.added_at.slice(0,10)).sort()[0];
+  for(const c of S.cars){
+    const P=c.snaps.filter(s=>s.price!=null).sort((a,b)=>a.day<b.day?-1:1);
+    c.price=P.at(-1)?.price??null;c.first=P[0]?.price??null;
+    c.firstSeen=c.snaps.map(s=>s.day).sort()[0]||c.added_at.slice(0,10);
+    const ago=P.filter(s=>diff(s.day,S.today)>=30).at(-1)||P[0];
+    c.chg=ago&&c.price&&P.length>1?c.price/ago.price-1:null;
+    c.live=c.status==="live"||c.status==="reserved";
+    c.brand=brandOf(c.sector);c.model=modelOf(c.sector);
+  }
+  const firstBySector={};S.cars.forEach(c=>{if(!firstBySector[c.sector]||c.firstSeen<firstBySector[c.sector])firstBySector[c.sector]=c.firstSeen});
+  for(const c of S.cars)c.listed=c.listed_at?c.listed_at.slice(0,10):(c.firstSeen===base||c.firstSeen===firstBySector[c.sector]?null:c.firstSeen);
+  MODELS=S.sectors.filter(s=>S.cars.some(c=>c.sector===s&&c.live)).map(s=>{
+    const cs=S.cars.filter(c=>c.sector===s&&c.live), pr=cs.map(c=>c.price).filter(Boolean).sort((a,b)=>a-b);
+    const photo=cs.filter(c=>c.image).sort((a,b)=>(b.price||0)-(a.price||0))[0]?.image||S.cars.find(c=>c.sector===s&&c.image)?.image;
+    return {s,brand:brandOf(s),model:modelOf(s),cars:cs,lo:pr[0],hi:pr.at(-1),med:pr.length?pr[pr.length>>1]:null,photo,reels:(S.reels||{})[s]||[]};
+  });
+}
+const img=(src,alt,extra="")=>src?`<img src="${h(src)}" alt="${h(alt)}" loading="lazy" referrerpolicy="no-referrer" ${extra} onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'plate',innerHTML:'<span>${h(alt).replace(/'/g,"")}</span>'}))">`:`<div class="plate"><span>${h(alt)}</span></div>`;
+function carCard(c){
+  const n=c.listed?diff(c.listed,S.today):null;
+  const st=!c.live?`<span class="tag sold">${c.status==="sold"?"Sold":"Gone"}</span>`:n!=null&&n<=7?`<span class="tag new">New · ${n<=0?"today":n+"d"}</span>`:c.status==="reserved"?`<span class="tag">Reserved</span>`:`<span class="tag live">Live</span>`;
+  const mv=c.chg?`<span class="tag ${c.chg<0?"cut":"up"}">${pct(c.chg)}</span>`:"";
+  return `<a class="car" href="${h(c.url)}" target="_blank" rel="noopener">
+    <div class="ph">${img(c.image,c.model)}<div class="tags">${st}${mv}</div></div>
+    <div class="bd"><div class="md">${h(c.brand)} · ${h(c.model)}</div><div class="nm">${h(c.name)}</div>
+    <div class="mt">${[c.year,c.mileage!=null?c.mileage.toLocaleString("en-GB")+" mi":null,c.location].filter(Boolean).map(h).join(" · ")}</div>
+    <div class="pr"><b>${gbp(c.price)}</b><span>View advert ↗</span></div></div></a>`;
+}
+
+/* ---------- hero: a curated film in the background, falling back to a slow pan across advert photos ---------- */
+function hero(){
+  const all=Object.entries(S.reels||{}).flatMap(([s,rs])=>rs.map(r=>({...r,s})));
+  const pick=all[Math.floor(Math.random()*all.length)];
+  const still=MODELS.find(m=>m.s===pick?.s)?.photo||MODELS.find(m=>m.photo)?.photo;
+  $("#heroMedia").innerHTML=(still?`<div class="still" style="background-image:url('${h(still)}')"></div>`:"")+
+    (pick&&!matchMedia("(prefers-reduced-motion:reduce)").matches?`<iframe id="heroVid" title="Background film" allow="autoplay; encrypted-media" src="${ytEmbed(pick.id,`&autoplay=1&mute=1&controls=0&loop=1&playlist=${pick.id}&disablekb=1&start=75`)}"></iframe>`:"");
+  const v=$("#heroVid");if(v)v.addEventListener("load",()=>setTimeout(()=>{v.classList.add("on");$("#heroMedia").classList.add("playing")},900));
+  if(pick)$("#nowPlaying").innerHTML=`<b>${h(modelOf(pick.s))}</b>${h(pick.channel)} · curated by ${h(pick.curated_by)}`;
+  const L=S.cars.filter(c=>c.live), nw=L.filter(c=>c.listed&&diff(c.listed,S.today)<=7).length;
+  $("#stats").innerHTML=[[L.length,"cars for sale"],[MODELS.length,"models watched"],[nw,"new this week"],[gbpk(L.reduce((a,c)=>a+(c.price||0),0)),"on the market"]].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("");
+  $("#heroKick").textContent=`Updated ${new Date(S.built).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}`;
+  const bs=BRANDS.map(b=>[b,L.filter(c=>c.brand===b).length]).filter(x=>x[1]);
+  const span=bs.map(([b,n])=>`<span>${h(b)}<b>${n}</b></span>`).join("");
+  $("#brands").innerHTML=span+span;
+}
+
+/* ---------- dream garages: the crew's collections ---------- */
+function garages(){
+  $("#garageGrid").innerHTML=S.groups.map(g=>{
+    const cs=S.cars.filter(c=>c.groups.includes(g.id)&&c.live), ph=cs.filter(c=>c.image).sort((a,b)=>(b.price||0)-(a.price||0)).slice(0,3);
+    const pr=cs.map(c=>c.price).filter(Boolean);
+    while(ph.length<3)ph.push(null);
+    return `<div class="garage reveal" data-garage="${g.id}" role="button" tabindex="0">
+      <div class="mosaic">${ph.map((c,i)=>`<div>${img(c?.image,c?.model||g.name)}</div>`).join("")}</div><div class="shade"></div>
+      <div class="cap"><h3 class="head">${h(g.name)}</h3><p>${h(g.description||"")}</p><div class="by">curated by ${h(g.created_by==="Claude scan"?"the Marqit scan":g.created_by||"the crew")}</div>
+      <div class="nums"><div><b>${cs.length}</b>for sale</div><div><b>${pr.length?gbpk(Math.min(...pr)):"–"}</b>from</div><div><b>${pr.length?gbpk(Math.max(...pr)):"–"}</b>to</div></div></div></div>`}).join("");
+}
+
+/* ---------- reels ---------- */
+function reels(){
+  const items=MODELS.flatMap(m=>m.reels.map(r=>({...r,m})));
+  $("#reelRow").innerHTML=items.map((r,i)=>`<div class="reel" data-reel="${i}" tabindex="0" role="button" aria-label="Watch ${h(r.title)}">
+    <img src="${ytThumb(r.id)}" alt="" loading="lazy"><div class="shade"></div><span class="forsale">${r.m.cars.length} for sale</span><span class="play"></span>
+    <div class="cap"><div class="head">${h(r.m.model)}</div><small>${h(r.title)}<br>${h(r.channel)} · curated by ${h(r.curated_by)}</small></div></div>`).join("");
+  window.REELS=items;
+}
+let hoverT;
+document.addEventListener("pointerover",e=>{const el=e.target.closest?.(".reel");if(!el||e.pointerType!=="mouse"||el.querySelector("iframe"))return;
+  clearTimeout(hoverT);hoverT=setTimeout(()=>{const r=REELS[+el.dataset.reel];el.insertAdjacentHTML("afterbegin",`<iframe allow="autoplay" src="${ytEmbed(r.id,"&autoplay=1&mute=1&controls=0&start=40")}"></iframe>`);el.querySelector("img").style.opacity=0},450)});
+document.addEventListener("pointerout",e=>{const el=e.target.closest?.(".reel");if(!el||el.contains(e.relatedTarget))return;clearTimeout(hoverT);el.querySelector("iframe")?.remove();const i=el.querySelector("img");if(i)i.style.opacity=1});
+
+/* ---------- just landed ---------- */
+function landed(){
+  const L=S.cars.filter(c=>c.live&&c.listed&&diff(c.listed,S.today)<=21).sort((a,b)=>a.listed<b.listed?1:-1);
+  $("#landedSub").textContent=L.length?`${L.length} adverts in the last three weeks, newest first. Each opens the original advert.`:"Nothing new in the last three weeks.";
+  $("#landedRow").innerHTML=L.map(carCard).join("");
+}
+
+/* ---------- explore + search ---------- */
+function tiles(){
+  $("#tileGrid").innerHTML=MODELS.map((m,i)=>`<button class="tile reveal" type="button" data-model="${i}">${img(m.photo,m.model)}<div class="shade"></div>
+    ${m.reels.length?'<span class="tag rb">▶ Film</span>':""}
+    <div class="cap"><small>${h(m.brand)}</small><div class="head">${h(m.model)}</div><div class="n"><span><b>${m.cars.length}</b> for sale</span><span>${m.lo?`${gbpk(m.lo)}–${gbpk(m.hi)}`:"POA"}</span></div></div></button>`).join("");
+}
+function search(q){
+  q=q.trim().toLowerCase();
+  if(!q){$("#searchResults").hidden=true;return}
+  const terms=q.split(/\s+/), hits=S.cars.filter(c=>c.live&&terms.every(t=>[c.name,c.sector,c.notes,c.seller,c.location,c.year].join(" ").toLowerCase().includes(t)));
+  $("#srTitle").textContent=`${hits.length} match${hits.length===1?"":"es"} for “${q}”`;
+  $("#srGrid").innerHTML=hits.map(carCard).join("")||`<div class="muted">Nothing for sale matches that yet. Add it to your dream list and Marqit will flag it.</div>`;
+  $("#searchResults").hidden=false;$("#explore").scrollIntoView({behavior:"smooth"});
+}
+
+/* ---------- overlays ---------- */
+function openOv(html){$("#ovBody").innerHTML=html;$("#ov").classList.add("on");document.body.style.overflow="hidden"}
+function closeOv(){$("#ov").classList.remove("on");document.body.style.overflow="";setTimeout(()=>$("#ovBody").innerHTML="",350)}
+function modelSheet(m,reel){
+  const r=reel||m.reels[0];
+  openOv(`${r?`<div class="vid"><iframe allow="autoplay; encrypted-media; fullscreen" allowfullscreen src="${ytEmbed(r.id,"&autoplay=1")}"></iframe></div>`:`<div class="vid">${img(m.photo,m.model)}</div>`}
+    <div class="bx"><div class="kick">${h(m.brand)}</div><h3 class="head" style="font-size:52px;margin-top:6px">${h(m.model)}</h3>
+    ${r?`<p class="muted" style="margin:6px 0 0">${h(r.title)} · ${h(r.channel)} · curated by ${h(r.curated_by)}</p>`:""}
+    <div class="stats" style="margin-top:18px"><div><b>${m.cars.length}</b><span>for sale</span></div><div><b>${gbpk(m.lo)}</b><span>cheapest</span></div><div><b>${gbpk(m.med)}</b><span>typical</span></div><div><b>${gbpk(m.hi)}</b><span>dearest</span></div></div>
+    <div class="grid" style="margin-top:22px">${m.cars.slice().sort((a,b)=>(a.price||9e9)-(b.price||9e9)).map(carCard).join("")}</div></div>`);
+}
+function garageSheet(g){
+  const cs=S.cars.filter(c=>c.groups.includes(g.id)&&c.live);
+  openOv(`<div class="bx" style="padding-top:28px"><div class="kick">Dream garage</div><h3 class="head" style="font-size:52px;margin-top:6px">${h(g.name)}</h3><p class="muted">${h(g.description||"")}</p>
+    <div class="grid" style="margin-top:20px">${cs.map(carCard).join("")}</div></div>`);
+}
+
+/* ---------- dream list: saved on this device; shareable as a link ---------- */
+const DKEY="marqit-dream";
+const loadDream=()=>{try{return JSON.parse(localStorage.getItem(DKEY))||null}catch(e){return null}};
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/,"");
+const dec=s=>{try{return JSON.parse(decodeURIComponent(escape(atob(s))))}catch(e){return null}};
+function dreamMatches(d){return S.cars.filter(c=>c.live&&d.models.includes(c.sector)&&(!d.budget||(c.price&&c.price<=d.budget))&&(!d.miles||(c.mileage!=null&&c.mileage<=d.miles))).sort((a,b)=>(a.price||9e9)-(b.price||9e9))}
+function renderDream(d,shared){
+  $("#dreamModels").innerHTML=MODELS.map(m=>`<label><input type="checkbox" value="${h(m.s)}" ${d&&d.models.includes(m.s)?"checked":""}>${h(m.model)}</label>`).join("");
+  $("#dBudget").value=d?.budget||"";$("#dMiles").value=d?.miles||"";$("#dName").value=shared?"":(d?.name||"");
+  if(!d||!d.models.length){$("#dreamCount").textContent="Pick the cars you're after and Marqit shows every match for sale.";$("#dreamGrid").innerHTML="";return}
+  const ms=dreamMatches(d);
+  $("#dreamCount").innerHTML=`<b style="color:var(--ink-1)">${ms.length} car${ms.length===1?"":"s"}</b> for sale match${ms.length===1?"es":""} ${shared?h(d.name||"this")+"'s":"your"} dream list${ms.some(c=>c.listed&&diff(c.listed,S.today)<=7)?", including new ones this week":""}.`;
+  $("#dreamGrid").innerHTML=ms.map(carCard).join("");
+}
+function readDreamForm(){const n=v=>{const x=+String(v).replace(/[^\d]/g,"");return x||null};
+  return {models:$$("#dreamModels input:checked").map(i=>i.value),budget:n($("#dBudget").value),miles:n($("#dMiles").value),name:$("#dName").value.trim()}}
+function dreamInit(){
+  const m=location.hash.match(/^#dream=(.+)$/), shared=m?dec(m[1]):null;
+  if(shared){
+    $("#sharedBanner").innerHTML=`<div class="banner"><span><span class="serif" style="font-size:20px">${h(shared.name||"A friend")}'s dream garage</span> <span class="muted">· shared with you</span></span><span style="display:flex;gap:8px"><button class="btn btn-accent btn-sm" id="dAdopt" type="button">Make it mine</button><button class="btn btn-ghost btn-sm" id="dMine" type="button">Back to mine</button></span></div>`;
+    renderDream(shared,true);
+    $("#dAdopt").onclick=()=>{localStorage.setItem(DKEY,JSON.stringify({...shared,name:""}));history.replaceState(null,"","#dream");$("#sharedBanner").innerHTML="";renderDream(loadDream())};
+    $("#dMine").onclick=()=>{history.replaceState(null,"","#dream");$("#sharedBanner").innerHTML="";renderDream(loadDream())};
+    setTimeout(()=>$("#dream").scrollIntoView(),300);
+  }else renderDream(loadDream());
+  $("#dreamForm").onsubmit=e=>{e.preventDefault();const d=readDreamForm();localStorage.setItem(DKEY,JSON.stringify(d));renderDream(d);$("#dMsg").textContent="Saved on this device."};
+  $("#dreamModels").addEventListener("change",()=>renderDream({...readDreamForm()},false));
+  $("#dShare").onclick=async()=>{const d=readDreamForm();if(!d.models.length){$("#dMsg").textContent="Pick at least one car first.";return}
+    const url=location.href.split("#")[0]+"#dream="+enc(d);
+    try{await navigator.clipboard.writeText(url);$("#dMsg").textContent="Link copied. Friends need their own Marqit login to open it."}catch(e){$("#dMsg").textContent=url}};
+}
+
+/* ---------- motion: reveal on scroll, solid nav after the hero ---------- */
+function motion(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+  $$(".reveal").forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+"ms";io.observe(el)});
+  const nav=$("#nav");const f=()=>nav.classList.toggle("solid",scrollY>innerHeight*.6);addEventListener("scroll",f,{passive:true});f();
+}
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-model],[data-reel],[data-garage],[data-scroll]");if(!t)return;
+  if(t.dataset.model)modelSheet(MODELS[+t.dataset.model]);
+  else if(t.dataset.reel){const r=REELS[+t.dataset.reel];modelSheet(r.m,r)}
+  else if(t.dataset.garage)garageSheet(S.groups.find(g=>g.id===+t.dataset.garage));
+  else if(t.dataset.scroll){const row=$("#"+t.dataset.scroll);row.scrollBy({left:row.clientWidth*.8*(+t.dataset.d),behavior:"smooth"})}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeOv();if((e.key==="Enter"||e.key===" ")&&e.target.matches?.(".garage,.reel")){e.preventDefault();e.target.click()}});
+$("#ovX").onclick=closeOv;$("#ov").addEventListener("click",e=>{if(e.target.id==="ov")closeOv()});
+$("#heroSearch").onsubmit=e=>{e.preventDefault();search($("#q").value)};
+$("#srClear").onclick=()=>{$("#q").value="";search("")};
+$("#signOut").onclick=()=>Marqit.signOut();
+
+Marqit.unlock((d,who)=>{
+  prep(d);hero();garages();reels();landed();tiles();dreamInit();motion();
+  $("#foot").textContent=`Marqit · signed in as ${who} · ${S.cars.filter(c=>c.live).length} cars for sale, read from the live adverts each morning. Films are embedded from YouTube and belong to their makers.`;
+});
+</script>
+</body>
+</html>
