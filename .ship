@@ -1,0 +1,5 @@
+REPO=spridgehub/gated-site
+BUILD=""
+BRANCH=main
+PAGES=/
+SITE=https://spridgehub.github.io/gated-site/

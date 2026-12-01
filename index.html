@@ -1,0 +1,1236 @@
+<!doctype html>
+<html lang="en-GB" class="locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gated · UK analogue supercars, by the numbers</title>
+<meta name="description" content="A shared tracker of UK analogue supercars: Scuderia, F430 manual, 675LT, V12 Vantage, 997 and 991 GT3, R8 V10 manual. Asking prices, moves and view momentum, from the live adverts.">
+<meta name="theme-color" content="#0b1a14">
+<meta property="og:title" content="Gated · UK analogue supercars, by the numbers">
+<meta property="og:description" content="Asking prices, moves and view momentum for the UK's analogue supercars, from the live adverts.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/* Gated: the Posh On Paper layout in British Racing Green.
+   Deep racing-green surfaces, cream ink, one brass accent, like a classic dealer brochure. Condensed scoreboard
+   face for headlines and figures, an italic serif accent, tabular numbers because every price gets compared down
+   a column. Borders only, 6px controls, 14px panels, pill buttons. Data colour stays in the family: brass means
+   the price firmed or views rose, pale sage means it softened. Status is the one exception (Ian, 1 Dec):
+   green = live, red = sold or advert removed. */
+:root{
+  --font-ui:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
+  --font-head:"DIN Condensed","Barlow Condensed","Oswald","Arial Narrow",sans-serif;
+  --font-serif:Georgia,"Times New Roman",serif;
+  --ground:#0b1a14; --deck:#11251c; --deck-up:#173126; --pit:#07120d;
+  --line:rgb(243 236 217 / .08); --line-strong:rgb(243 236 217 / .16);
+  --ink-1:#f3ecd9; --ink-2:#d6cdb5; --ink-3:#a39a82; --ink-4:#857e69;
+  --accent:#c9a24a; --accent-ink:#dbb865; --accent-deep:#a8842f; --accent-glow:rgb(201 162 74 / .13);
+  --on-accent:#0b1a14;
+  --pale:#a9bfae;
+  --live:#3fcf7a; --live-ink:#5fe093; --sold:#e5484d; --sold-ink:#ff6b6f;
+  --r-control:6px; --r-panel:14px; --r-pill:999px;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --wrap:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ground);color:var(--ink-1);font:16px/1.55 var(--font-ui);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+::selection{background:var(--accent);color:var(--on-accent)}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.muted{color:var(--ink-3)} .dim{color:var(--ink-4)}
+.fig{font-family:var(--font-head);font-weight:700;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+
+.glow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.glow::before{content:"";position:absolute;width:1100px;height:700px;left:50%;top:-360px;transform:translateX(-30%);background:radial-gradient(closest-side,var(--accent-glow),transparent 70%)}
+.glow::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 44px;mask-image:linear-gradient(180deg,rgb(0 0 0/.55),transparent 70%);-webkit-mask-image:linear-gradient(180deg,rgb(0 0 0/.55),transparent 70%)}
+
+/* nav */
+.mark{display:inline-flex;flex-direction:column;gap:4px;text-decoration:none;line-height:1}
+.mark span{display:flex;align-items:baseline}
+.mark b{font:700 22px/1 var(--font-head);letter-spacing:.06em;color:var(--ink-1)}
+.mark i{font:italic 400 16px/1 var(--font-serif);color:var(--accent);margin-left:6px}
+.mark::after{content:"";height:2px;background:var(--accent);border-radius:2px}
+.nav{position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--ground) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.nav .wrap{height:60px;display:flex;align-items:center;gap:24px}
+.nav nav{margin-left:auto;display:flex;align-items:center;gap:22px}
+.nav nav a:not(.btn){font:500 14px/1 var(--font-ui);color:var(--ink-3);text-decoration:none;transition:color .15s}
+.nav nav a:not(.btn):hover{color:var(--ink-1)}
+@media (max-width:760px){.nav nav a:not(.btn){display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:var(--r-pill);font:600 14px/1 var(--font-ui);text-decoration:none;white-space:nowrap;border:0;cursor:pointer;color:var(--ink-1);background:none;transition:background .15s,border-color .15s,transform .15s var(--ease-out)}
+.btn:active{transform:scale(.97)}
+.btn-accent{background:var(--accent);color:var(--on-accent)}
+.btn-accent:hover{background:var(--accent-deep)}
+.btn-ghost{border:1px solid var(--line-strong)}
+.btn-ghost:hover{border-color:var(--ink-3);background:var(--deck)}
+.btn-sm{padding:7px 12px;font-size:12.5px}
+.nav .btn{padding:9px 15px;font-size:13px}
+
+/* type */
+.kicker{font:700 14px/1 var(--font-head);letter-spacing:.12em;color:var(--accent-ink);text-transform:uppercase}
+h1,h2,h3{font-family:var(--font-head);font-weight:700;letter-spacing:.01em;margin:0;line-height:.95}
+.h-display{font-size:clamp(52px,8.5vw,104px);text-transform:uppercase}
+.h-display em{display:block;font:italic 400 .58em/1.08 var(--font-serif);color:var(--accent);text-transform:none;letter-spacing:0;margin-top:.04em}
+.h-section{font-size:clamp(38px,5vw,58px);text-transform:uppercase}
+.lede{color:var(--ink-2);font-size:clamp(17px,1.6vw,19px);max-width:640px;margin:20px 0 0}
+section{position:relative;padding:84px 0 0;scroll-margin-top:60px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.sec-head p{margin:12px 0 0;color:var(--ink-3);max-width:600px}
+.sec-head .finding{color:var(--ink-1);font-size:18px}
+.sec-head .finding b{color:var(--accent-ink);font-weight:600}
+.rule{height:2px;background:var(--accent);width:56px;margin:0 0 18px;border-radius:2px}
+.panel{background:var(--deck);border:1px solid var(--line);border-radius:var(--r-panel)}
+
+/* hero */
+.hero{position:relative;padding:64px 0 8px;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.search{display:flex;align-items:center;gap:10px;margin-top:30px;max-width:720px;background:var(--deck);border:1px solid var(--line-strong);border-radius:var(--r-pill);padding:6px 6px 6px 20px;transition:border-color .15s}
+.search:focus-within{border-color:var(--accent)}
+.search svg{flex:none;color:var(--ink-3)}
+.search input{flex:1;min-width:0;background:none;border:0;color:var(--ink-1);font:500 17px/1 var(--font-ui);padding:10px 0;outline:0}
+.search input::placeholder{color:var(--ink-4)}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ticker{display:flex;gap:34px;flex-wrap:wrap;margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+.ticker div b{display:block;font:700 40px/1 var(--font-head);color:var(--ink-1)}
+.ticker div b small{font-size:.5em;color:var(--ink-3);margin-left:2px}
+.ticker div span{font-size:13px;color:var(--ink-3)}
+.ticker .up{color:var(--accent-ink)}
+
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line-strong);border-radius:var(--r-pill);font:500 13px/1 var(--font-ui);color:var(--ink-2);background:none;cursor:pointer;white-space:nowrap;text-decoration:none;transition:border-color .15s,color .15s,background .15s}
+.chip:hover{border-color:var(--ink-3);color:var(--ink-1)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.chip .n{font:700 13px/1 var(--font-head);opacity:.75}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:var(--r-pill);padding:3px;gap:2px}
+.seg button{background:none;border:0;color:var(--ink-3);font:600 12.5px/1 var(--font-ui);padding:7px 12px;border-radius:var(--r-pill);cursor:pointer}
+.seg button.on{background:var(--deck-up);color:var(--ink-1)}
+
+/* heat */
+.heatwrap{padding:22px}
+.heat{display:grid;grid-template-columns:minmax(140px,240px) 1fr 74px;gap:4px 12px;align-items:center}
+.heat .lab{font-size:14px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;display:flex;align-items:center;gap:7px;user-select:none}
+.heat .lab .tw{color:var(--ink-4);font-size:10px;width:10px;flex:none;transition:transform .2s var(--ease-out)}
+.heat .lab.openrow .tw{transform:rotate(90deg)}
+.heat .lab .n{color:var(--ink-4);font:700 13px/1 var(--font-head)}
+.heat .lab.carrow{padding-left:17px;font-size:12.5px;color:var(--ink-3);cursor:default}
+.heat .now{font:700 17px/1 var(--font-head);text-align:right}
+.heat .now.up{color:var(--accent-ink)} .heat .now.down{color:var(--pale)}
+.cells{display:grid;gap:2px;height:22px}
+.heat .carrow + .cells{height:13px}
+.cells i{display:block;border-radius:3px;min-width:0;background:var(--pit);box-shadow:inset 0 0 0 1px var(--line)}
+.cells i.v{box-shadow:none}
+.cells i.sp{box-shadow:inset 0 0 0 2px var(--ink-1)}
+.axis{display:grid;font-size:11.5px;color:var(--ink-4);margin-top:6px}
+.axis span{border-left:1px solid var(--line-strong);padding-left:4px;white-space:nowrap}
+.legend{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:12.5px;color:var(--ink-3);flex-wrap:wrap}
+.ramp{width:150px;height:8px;border-radius:4px}
+.ramp.p{background:linear-gradient(90deg,var(--pale),var(--deck-up),var(--accent))}
+.ramp.v{background:linear-gradient(90deg,var(--pit),var(--accent))}
+.spk{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);vertical-align:2px}
+.note{border:1px dashed var(--line-strong);border-radius:10px;padding:10px 14px;font-size:13.5px;color:var(--ink-3);margin-bottom:16px}
+#tip{position:fixed;pointer-events:none;z-index:60;background:var(--deck-up);border:1px solid var(--line-strong);border-radius:8px;padding:7px 11px;font-size:12.5px;box-shadow:0 12px 30px rgb(0 0 0/.5);max-width:300px}
+
+/* model cards */
+.models{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.model{padding:20px;display:grid;gap:14px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:border-color .2s,background .2s,transform .3s var(--ease-out)}
+.model:hover{border-color:var(--line-strong);background:var(--deck-up)}
+@media (hover:hover){.model:hover{transform:translateY(-3px)}}
+.model.on{border-color:var(--accent)}
+.model h3{font-size:26px;text-transform:uppercase}
+.model .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.model .live{font:700 38px/.9 var(--font-head);text-align:right}
+.model .live small{display:block;font:500 11px/1.4 var(--font-ui);color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase}
+.strip{position:relative;height:30px;margin:4px 6px 0}
+.strip::before{content:"";position:absolute;left:0;right:0;top:14px;height:2px;background:var(--line-strong);border-radius:2px}
+.strip i{position:absolute;top:9px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--accent);border:2px solid var(--deck)}
+.strip i.r{background:var(--pale)}
+.strip .med{position:absolute;top:4px;width:2px;height:22px;background:var(--ink-1);margin-left:-1px;border-radius:1px}
+.range{display:flex;justify-content:space-between;font:700 16px/1 var(--font-head);color:var(--ink-2)}
+.mstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.mstats div b{display:block;font:700 20px/1 var(--font-head)}
+.mstats div span{font-size:11.5px;color:var(--ink-3)}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:var(--r-pill);font:700 12px/1.2 var(--font-head);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line-strong);color:var(--ink-2);white-space:nowrap}
+.badge.alert{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.badge.reserved{border-color:var(--accent-ink);color:var(--accent-ink)}
+.badge.live{border-color:var(--live);color:var(--live-ink)}
+.badge.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--live);margin-right:6px;box-shadow:0 0 6px var(--live)}
+.badge.sold{background:var(--sold);border-color:var(--sold);color:#fff}
+.badge.gone{border-color:var(--sold);color:var(--sold-ink)}
+.halo{margin-top:16px;font-size:14px;color:var(--ink-3);max-width:900px}
+.k2{font:700 11.5px/1 var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);margin-bottom:6px}
+svg.band{width:100%;display:block}
+.ptrack{position:relative;height:16px;margin:2px 6px 0}
+.ptrack::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--line-strong);border-radius:2px}
+.ptrack .seg{position:absolute;top:5px;height:6px;border-radius:3px;background:var(--accent);opacity:.35}
+.ptrack .md{position:absolute;top:1px;width:2px;height:14px;margin-left:-1px;background:var(--ink-3);border-radius:1px}
+.ptrack i{position:absolute;top:2px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--accent);border:2px solid var(--deck)}
+.cars .car .stats{grid-template-columns:repeat(4,1fr)}
+.car .stats .fig,.car .stats .mv{display:block;font:700 19px/1 var(--font-head)}
+.badge.risk-high{border-color:var(--accent);color:var(--accent-ink)}
+.badge.risk-medium{border-color:var(--line-strong);color:var(--ink-2)}
+.badge.risk-low{border-color:var(--line);color:var(--ink-4)}
+.halo b{font:700 18px/1 var(--font-head);color:var(--ink-1)}
+
+/* groups */
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.group{padding:20px;display:grid;gap:12px;cursor:pointer;transition:border-color .2s,background .2s}
+.group:hover{border-color:var(--line-strong);background:var(--deck-up)}
+.group.on{border-color:var(--accent)}
+.group h3{font-size:24px;text-transform:uppercase}
+.group .desc{font-size:13.5px;color:var(--ink-3);margin-top:6px}
+.group svg{width:100%;height:38px;display:block}
+.group .foot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-4)}
+
+/* finder */
+.finder{position:sticky;top:60px;z-index:20;background:color-mix(in srgb,var(--ground) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);margin:0 -20px;padding:14px 20px}
+.frow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.frow + .frow{margin-top:10px}
+.field{display:flex;align-items:center;gap:6px;background:var(--deck);border:1px solid var(--line-strong);border-radius:var(--r-pill);padding:0 12px;height:38px}
+.field:focus-within{border-color:var(--accent)}
+.field label{font:700 12px/1 var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.field input,.field select{background:none;border:0;color:var(--ink-1);font:500 14px/1 var(--font-ui);outline:0;min-width:0}
+.field input{width:84px}
+.field.q{flex:1;min-width:220px}
+.field.q input{width:100%}
+.field select{appearance:none;padding-right:14px;background:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%) right 4px center/5px 5px no-repeat,linear-gradient(-45deg,transparent 50%,var(--ink-3) 50%) right 0 center/5px 5px no-repeat}
+.field select option{background:var(--deck);color:var(--ink-1)}
+.count{font:700 18px/1 var(--font-head);color:var(--ink-2);margin-left:auto;white-space:nowrap}
+.ftoggle{display:none}
+.linkbtn{background:none;border:0;color:var(--accent-ink);font:500 13px/1 var(--font-ui);cursor:pointer;padding:4px}
+
+/* car cards */
+.cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:22px}
+.car{padding:18px 18px 14px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,background .2s}
+.car:hover{border-color:var(--line-strong)}
+.car .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.car .kicker{font-size:12.5px}
+.car h3{font:700 23px/1.05 var(--font-head);letter-spacing:.01em}
+.car h3 a{text-decoration:none}
+.car h3 a:hover{color:var(--accent-ink)}
+.car .meta{font-size:13.5px;color:var(--ink-3)}
+.car .price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.car .price b{font:700 36px/1 var(--font-head);transition:color .15s}
+.car .price b.scrub{color:var(--accent-ink)}
+.mv{font:700 15px/1 var(--font-head);letter-spacing:.02em}
+.mv.up{color:var(--accent-ink)} .mv.down{color:var(--pale)}
+.car .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.car .stats b{display:block;font:700 19px/1 var(--font-head)}
+.car .stats span{font-size:11.5px;color:var(--ink-3)}
+.car .notes{font-size:13px;color:var(--ink-3);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.car .tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11.5px;color:var(--ink-2);border:1px solid var(--line);border-radius:var(--r-pill);padding:2px 8px;cursor:pointer;background:none;font-family:inherit}
+.tag:hover{border-color:var(--accent);color:var(--ink-1)}
+.car .acts{display:flex;gap:8px;margin-top:auto;padding-top:4px}
+.car svg.sl{width:100%;height:26px;display:block}
+
+/* table view */
+.tablewrap{overflow-x:auto;margin-top:22px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font:700 12.5px/1 var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:10px 10px;border-bottom:1px solid var(--line-strong);white-space:nowrap;cursor:pointer}
+th.r,td.r{text-align:right}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td .sub{display:block;font-size:12px;color:var(--ink-4)}
+td a{text-decoration:none;font-weight:550}
+td a:hover{color:var(--accent-ink)}
+td.f{font:700 17px/1 var(--font-head)}
+tbody tr:hover td{background:var(--deck)}
+.empty{padding:40px;text-align:center;color:var(--ink-3)}
+
+/* dialog */
+dialog{border:1px solid var(--line-strong);border-radius:var(--r-panel);background:var(--deck);color:var(--ink-1);padding:0;width:min(580px,94vw);max-height:92vh}
+dialog::backdrop{background:rgb(3 10 7/.72);backdrop-filter:blur(3px)}
+dialog form{padding:24px;display:grid;gap:14px}
+dialog h3{font-size:34px;text-transform:uppercase}
+dialog p{margin:0;color:var(--ink-3);font-size:14px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.fl{display:grid;gap:5px;font:700 12px/1 var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.fl input,.fl select,.fl textarea{font:400 15px/1.3 var(--font-ui);color:var(--ink-1);background:var(--pit);border:1px solid var(--line-strong);border-radius:var(--r-control);padding:10px 12px;width:100%;text-transform:none;letter-spacing:0}
+.fl input:focus,.fl select:focus,.fl textarea:focus{outline:0;border-color:var(--accent)}
+.picks{display:flex;flex-wrap:wrap;gap:6px}
+.picks label{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line-strong);border-radius:var(--r-pill);padding:5px 11px;font:500 13px/1 var(--font-ui);color:var(--ink-2);cursor:pointer;text-transform:none;letter-spacing:0}
+.picks label:has(input:checked){background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.picks input{display:none}
+.carpick{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px;display:grid;gap:1px}
+.carpick .sec{font:700 12px/1 var(--font-head);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-4);padding:10px 8px 4px}
+.carpick label{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:6px;font-size:13.5px;color:var(--ink-2);cursor:pointer}
+.carpick label:hover{background:var(--deck-up)}
+.carpick input{accent-color:var(--accent)}
+.carpick .p{margin-left:auto;font:700 14px/1 var(--font-head);color:var(--ink-3)}
+.acts2{display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+.acts2 .sp{flex:1}
+.hist{font-size:13px}
+.hist td{padding:6px 8px}
+.err{color:var(--pale);font-size:13.5px;min-height:1em}
+footer{border-top:1px solid var(--line);margin-top:90px;padding:28px 0 48px;color:var(--ink-4);font-size:13px}
+footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
+/* lead: hero then today's movers; on phones the movers come first */
+.lead{display:flex;flex-direction:column}
+#today{order:2;padding-top:72px}
+.movers{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.mover{padding:14px 16px 12px;display:grid;gap:6px;text-decoration:none}
+.mover .row1{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.mover .what{font:700 12.5px/1 var(--font-head);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.mover .what.up,.mover .big.up{color:var(--accent-ink)} .mover .what.sold,.mover .big.sold{color:var(--sold-ink)} .mover .what.down,.mover .big.down{color:var(--pale)}
+.mover .big{font:700 26px/1 var(--font-head);white-space:nowrap}
+.mover .nm{font:700 19px/1.1 var(--font-head);letter-spacing:.01em}
+.mover .nm a{text-decoration:none}.mover .nm a:hover{color:var(--accent-ink)}
+.mover .sub2{font-size:13px;color:var(--ink-3)}
+/* sign-in gate: the only thing shown until the data is unlocked */
+#gate{display:none}
+html.locked #gate{display:grid;min-height:100vh;place-items:center;position:relative;overflow:hidden;padding:24px}
+html.locked body>*:not(#gate):not(#tip){display:none!important}
+.gatebox{position:relative;z-index:1;width:min(420px,100%);display:grid;gap:14px;background:var(--deck);border:1px solid var(--line-strong);border-radius:var(--r-panel);padding:28px}
+.gatebox h1{font-size:44px;text-transform:uppercase;margin-top:8px}
+.gatebox p{margin:0;color:var(--ink-3);font-size:14.5px}
+.gatebox .fine{font-size:12.5px;color:var(--ink-4)}
+.gatebox .keep{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink-2)}
+.gatebox .keep input{accent-color:var(--accent);width:16px;height:16px}
+.gatebox .btn{justify-content:center}
+.gatebox .btn[disabled]{opacity:.6;cursor:wait}
+/* tile states: a band across the top says what happened; colour and the title follow it */
+.car .state{margin:-18px -18px 4px;padding:8px 18px;border-radius:13px 13px 0 0;font:700 12.5px/1 var(--font-head);letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.car.state-new{border-color:var(--accent)}
+.car.state-new .state{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.car.state-new h3 a{color:var(--accent-ink)}
+.car.state-rise .state{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent-ink)}
+.car.state-rise{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.car.state-cut .state{background:color-mix(in srgb,var(--pale) 26%,transparent);color:var(--ink-1)}
+.car.state-cut{border-color:color-mix(in srgb,var(--pale) 40%,var(--line))}
+.car.state-reserved .state{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--accent) 16%,transparent) 0 8px,transparent 8px 16px);color:var(--accent-ink)}
+.car.state-sold,.car.state-gone{opacity:.78}
+.car.state-sold:hover,.car.state-gone:hover{opacity:1}
+.car.state-sold .state{background:var(--sold);color:#fff;border-color:var(--sold)}
+.car.state-gone .state{background:color-mix(in srgb,var(--sold) 22%,transparent);color:var(--sold-ink);border-color:color-mix(in srgb,var(--sold) 40%,transparent)}
+.car.state-sold,.car.state-gone{border-color:color-mix(in srgb,var(--sold) 45%,var(--line))}
+.car.state-sold h3 a,.car.state-gone h3 a{text-decoration:line-through;text-decoration-color:var(--sold);text-decoration-thickness:2px}
+.car.state-sold .price b,.car.state-gone .price b{color:var(--ink-3)}
+.schip{display:inline-block;margin-right:8px;padding:2px 7px;border-radius:var(--r-pill);font:700 11px/1.3 var(--font-head);letter-spacing:.08em;text-transform:uppercase;vertical-align:1px;border:1px solid var(--line-strong);color:var(--ink-3)}
+.schip.s-new{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.schip.s-rise,.schip.s-reserved{border-color:var(--accent);color:var(--accent-ink)}
+.schip.s-cut{border-color:var(--pale);color:var(--pale)}
+.schip.s-sold{background:var(--sold);border-color:var(--sold);color:#fff}
+.schip.s-gone{border-color:var(--sold);color:var(--sold-ink)}
+tr.row-sold td,tr.row-gone td{opacity:.6}
+tr.row-sold td a,tr.row-gone td a{text-decoration:line-through}
+/* new listings: newest adverts first, each with a direct link to the original advert */
+#newlist{order:3}
+#pricemap{order:4}
+.nlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:10px}
+.nl{display:grid;grid-template-columns:62px 1fr auto;gap:4px 16px;align-items:center;padding:12px 16px}
+.nl .age{grid-row:span 2;text-align:center;border-right:1px solid var(--line);padding-right:12px}
+.nl .age b{display:block;font:700 26px/1 var(--font-head);color:var(--accent-ink)}
+.nl .age span{font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em}
+.nl .nm{font:700 19px/1.1 var(--font-head);letter-spacing:.01em;min-width:0}
+.nl .nm a{text-decoration:none}.nl .nm a:hover{color:var(--accent-ink)}
+.nl .meta{font-size:13px;color:var(--ink-3);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nl .rt{grid-row:span 2;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.nl .rt b{font:700 24px/1 var(--font-head);white-space:nowrap}
+.nl .src{font:700 11px/1 var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);margin-right:6px}
+.badge.new{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+/* price map: models down the side, price bands across, shade = how many cars sit in that band */
+.pmwrap{padding:18px 20px}
+.pm{display:grid;grid-template-columns:minmax(120px,210px) 1fr 64px;gap:4px 12px;align-items:center}
+.pm .lab{font-size:14px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.pm .lab .n{color:var(--ink-4);font:700 13px/1 var(--font-head);margin-left:4px}
+.pm .cells{height:24px}
+.pm .cells i{cursor:pointer;position:relative}
+.pm .cells i.md::after{content:"";position:absolute;inset:-2px;border:2px solid var(--ink-1);border-radius:4px}
+.pm .cells i.sel{box-shadow:0 0 0 2px var(--accent)}
+.pm .rng{font:700 14px/1 var(--font-head);text-align:right;color:var(--ink-2);white-space:nowrap}
+.pm .axis span{border-left:1px solid var(--line-strong);padding-left:3px}
+/* interactive sparklines: hover or tap to read the price on any day */
+.isp{position:relative;touch-action:pan-y;cursor:crosshair;-webkit-tap-highlight-color:transparent}
+.isp svg{width:100%;display:block;overflow:visible}
+.isp .ln{fill:none;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.isp svg.draw{animation:draw 1.1s var(--ease-out) both}
+@keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){.isp svg.draw{animation:none}}
+.isp .cur{stroke:var(--ink-2);stroke-width:1;vector-effect:non-scaling-stroke;opacity:0}
+.isp .dot{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ink-1);box-shadow:0 0 0 3px rgb(11 26 20/.8);pointer-events:none;opacity:0;transition:opacity .12s}
+.isp.on .dot{opacity:1}
+.isp .chg{position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;pointer-events:none}
+.isp .one{font-size:12px;color:var(--ink-4);position:absolute;right:0;top:50%;transform:translateY(-50%)}
+#tip b{font-family:var(--font-head);font-size:15px;letter-spacing:.01em}
+#tip .up{color:var(--accent-ink)} #tip .down{color:var(--pale)}
+td.trend{width:110px;min-width:90px}
+@media (max-width:760px){
+  /* phones: movers, then the price map, then search and the rest; everything a size down */
+  #today{order:-3;padding-top:18px} #newlist{order:-2;padding-top:30px} #pricemap{order:-1;padding-top:30px}
+  .nlist{grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--deck)}
+  .nl{grid-template-columns:48px 1fr auto;gap:2px 10px;padding:10px 12px;border:0;border-radius:0;border-bottom:1px solid var(--line);background:none}
+  .nl:last-child{border-bottom:0} .nl .age{padding-right:8px} .nl .age b{font-size:20px} .nl .nm{font-size:16px} .nl .rt b{font-size:18px} .nl .rt .btn{padding:6px 10px;font-size:12px} .nl .meta{font-size:12px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  section{padding-top:44px}
+  .h-section{font-size:32px}
+  .sec-head{margin-bottom:14px;gap:10px} .sec-head p{margin-top:8px;font-size:14.5px} .sec-head .finding{font-size:15px}
+  .rule{margin-bottom:10px;width:40px}
+  .hero{padding:26px 0 0} .hero .glow,.hero h1,.hero .lede{display:none}
+  .search{margin-top:12px;padding:4px 4px 4px 14px} .search input{font-size:15px;padding:8px 0} .search .btn{padding:9px 14px}
+  .quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px -20px 0;padding:0 20px} .quick::-webkit-scrollbar{display:none}
+  .quick .chip{padding:5px 10px;font-size:12.5px}
+  .ticker{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px;margin-top:16px;padding-top:14px}
+  .ticker div b{font-size:22px} .ticker div span{font-size:11.5px;line-height:1.25;display:block}
+  .movers{grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--deck)}
+  .mover{grid-template-columns:1fr auto;grid-template-areas:"what big" "nm big";gap:2px 12px;padding:10px 14px;border:0;border-radius:0;border-bottom:1px solid var(--line);background:none}
+  .mover:last-child{border-bottom:0}
+  .mover .row1{display:contents} .mover .what{grid-area:what;font-size:11px} .mover .big{grid-area:big;align-self:center;font-size:22px}
+  .mover .nm{grid-area:nm;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mover .sub2,.mover .isp{display:none}
+  .pm .axis span.alt{display:none} .ticker div:nth-child(7){display:none}
+  .pmwrap{padding:12px} .pm{grid-template-columns:104px 1fr 46px;gap:3px 8px} .pm .lab{font-size:12px} .pm .cells{height:20px} .pm .rng{font-size:12px}
+  .heatwrap{padding:12px}
+  .models{grid-template-columns:1fr 1fr;gap:10px} .model{padding:12px;gap:8px} .model h3{font-size:16px;margin-top:4px!important} .model .live{font-size:26px}
+  .model .k2,.model .k2+.isp,.model .k2~.range,.model .mstats div:nth-child(3){display:none} .model .mstats{grid-template-columns:1fr 1fr;padding-top:8px} .model .mstats b{font-size:16px} .model .range{font-size:12px}
+  .strip{height:22px;margin:0 4px} .strip::before{top:10px} .strip i{top:5px;width:10px;height:10px;margin-left:-5px} .strip .med{top:1px;height:20px}
+  .groups{gap:10px} .group{padding:14px;gap:8px} .group h3{font-size:19px} .group .desc,.group .isp{display:none}
+  .cars{gap:10px;margin-top:14px} .car{padding:12px 14px 10px;gap:6px} .car .state{margin:-12px -14px 2px;padding:7px 14px;font-size:11.5px} .car h3{font-size:19px} .car .price b{font-size:28px} .car .meta{font-size:12.5px}
+  .car .notes,.car .tags,.car .ptrack,.car .ptrack+.range,.car .stats{display:none}
+  .car .top .badge.risk-low{display:none} .car .isp{height:24px!important} .car .isp svg{height:24px!important} .car .stats{padding-top:6px} .car .stats b,.car .stats .fig,.car .stats .mv{font-size:16px}
+  .car .acts .btn{padding:6px 10px;font-size:12px}
+  .ftoggle{display:inline-flex;order:2} .finder.closed .frow+.frow,.finder.closed .frow:first-child .field:not(.q){display:none}
+  .finder{padding:10px 20px} .frow{gap:6px} .field{height:34px;padding:0 10px} .frow+.frow{margin-top:6px}
+  footer{margin-top:50px}
+}
+@media (max-width:640px){.heat{grid-template-columns:104px 1fr 54px}.f3{grid-template-columns:1fr 1fr}.ticker{gap:22px}.ticker div b{font-size:32px}.finder{position:static}}
+</style>
+</head>
+<body>
+<div id="gate" role="main">
+  <div class="glow"></div>
+  <form class="gatebox" id="gateForm" autocomplete="on">
+    <a class="mark" aria-label="Gated"><span><b>GATED</b><i>by the numbers</i></span></a>
+    <h1>Private preview</h1>
+    <p>UK analogue supercars, tracked from the live adverts. Sign in with the details you were given.</p>
+    <label class="fl">Username<input name="username" id="gUser" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label class="fl">Password<input name="password" id="gPass" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required></label>
+    <label class="keep"><input type="checkbox" id="gKeep" checked> Keep me signed in on this device</label>
+    <button class="btn btn-accent" id="gGo" type="submit">Sign in</button>
+    <div class="err" id="gErr" role="alert"></div>
+    <p class="fine">Everything behind this page is encrypted. Your password unlocks it in your browser and is never sent anywhere. Only tick "keep me signed in" on your own phone or computer.</p>
+  </form>
+</div>
+
+<header class="nav"><div class="wrap">
+  <a class="mark" href="#top" aria-label="Gated home"><span><b>GATED</b><i>by the numbers</i></span></a>
+  <nav>
+    <a href="#newlist">New</a><a href="#pricemap">Price map</a><a href="#heat">Heat</a><a href="#models">Models</a><a href="#outlook">Outlook</a><a href="#groups">Groups</a><a href="#cars">Cars</a>
+    <button class="btn btn-accent" type="button" data-act="add">+ Add a car</button>
+    <button class="btn btn-ghost btn-sm" type="button" id="signOut" title="Sign out on this device">Sign out</button>
+  </nav>
+</div></header>
+
+<div class="lead">
+<section class="hero" id="top">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="kicker" id="asof">UK market · loading</div>
+    <h1 class="h-display" style="margin-top:14px">Analogue supercars<em>tracked from the live adverts</em></h1>
+    <p class="lede">Scuderias, gated manuals, 675LTs, GT3s, V10s and V12 Vantages for sale in the UK. Every car links to its advert. Each morning a check reads the asking price and view count off every listing, the crew add the rest, and nothing is estimated.</p>
+    <form class="search" id="heroSearch" role="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="heroQ" type="search" placeholder="Search: 16M, Club Sport, G6 engine, Gulf, Romans…" aria-label="Search cars" autocomplete="off">
+      <button class="btn btn-accent" type="submit">Find cars</button>
+    </form>
+    <div class="quick" id="quick"></div>
+    <div class="ticker" id="ticker"></div>
+  </div>
+</section>
+
+<section id="today"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="rule"></div><div class="kicker" id="todayKick" style="margin-bottom:10px"></div><h2 class="h-section">Today's movers</h2><p class="finding" id="todayHead"></p></div>
+  </div>
+  <div class="movers" id="movers"></div>
+  <button class="linkbtn" id="moreMovers" type="button" hidden style="margin-top:12px">Show all</button>
+</div></section>
+
+<section id="newlist"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="rule"></div><h2 class="h-section">New listings</h2><p class="finding" id="nlHead"></p></div>
+    <span class="seg" id="nlDays"><button data-nl="3" type="button">3 days</button><button class="on" data-nl="7" type="button">7 days</button><button data-nl="14" type="button">14 days</button><button data-nl="30" type="button">30 days</button></span>
+  </div>
+  <div class="nlist" id="nlList"></div>
+  <button class="linkbtn" id="nlMore" type="button" hidden style="margin-top:12px"></button>
+</div></section>
+
+<section id="pricemap"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="rule"></div><h2 class="h-section">Price map</h2><p class="finding" id="pmHead"></p></div>
+    <span class="seg" id="pmMode"><button class="on" data-pm="now" type="button">Today</button><button data-pm="30" type="button">Last 30 days</button></span>
+  </div>
+  <div class="panel pmwrap"><div class="pm" id="pmGrid"></div><div class="legend" id="pmLegend"></div></div>
+</div></section>
+</div>
+
+<section id="heat"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="rule"></div><h2 class="h-section">Market heat</h2><p class="finding" id="heatHead"></p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <span class="seg" id="heatMode"><button class="on" data-m="price" type="button">Price moves</button><button data-m="views" type="button">View momentum</button></span>
+      <span class="seg" id="heatRows"><button class="on" data-r="sector" type="button">By model</button><button data-r="group" type="button">By group</button></span>
+    </div>
+  </div>
+  <div class="panel heatwrap">
+    <div class="note" id="heatNote" hidden></div>
+    <div class="heat" id="heatGrid"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+</div></section>
+
+<section id="models"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="rule"></div><h2 class="h-section">The models</h2><p>Each dot is a live car on today's asking-price range (cream tick = median). Below it, the band shows where asks have been over 30 days. Tap a model to see its cars.</p></div>
+  </div>
+  <div class="models" id="modelGrid"></div>
+  <div class="halo" id="halo"></div>
+</div></section>
+
+<section id="outlook"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="rule"></div><h2 class="h-section">Outlook</h2><p class="finding" id="outHead"></p></div>
+  </div>
+  <div class="panel" style="padding:8px 14px"><div class="tablewrap" style="margin-top:0"><table id="outTable"></table></div></div>
+  <p class="halo">How it's worked out: 7 and 30-day moves come from a repeat-car price index, which follows the same cars day to day, so one cheap arrival or a dear car selling doesn't count as a market move. "Next 30 days" carries that index's recent trend forward, with the range showing how noisy it has been. It reads the trend in asking prices and is not a valuation. Cut risk on each car flags asks well above the model median, long listings, views behind its peers and earlier cuts.</p>
+</div></section>
+
+<section id="groups"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="rule"></div><h2 class="h-section">Groups</h2><p>Cars the crew have linked to compare. Tap one to filter the cars below.</p></div>
+    <button class="btn btn-ghost" type="button" data-act="group">+ New group</button>
+  </div>
+  <div class="groups" id="groupGrid"></div>
+</div></section>
+
+<section id="cars"><div class="wrap">
+  <div class="sec-head" style="margin-bottom:12px">
+    <div><div class="rule"></div><h2 class="h-section">Every car</h2></div>
+  </div>
+  <div class="finder closed" id="finder">
+    <div class="frow">
+      <button class="chip ftoggle" id="fToggle" type="button">Filters</button><div class="field q"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color:var(--ink-3)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search name, spec, seller, notes" autocomplete="off"></div>
+      <div class="field"><label for="fModel">Model</label><select id="fModel"></select></div>
+      <div class="field"><label for="fGroup">Group</label><select id="fGroup"></select></div>
+      <div class="field"><label for="fStatus">Status</label><select id="fStatus"><option value="">Any</option><option value="live">Live</option><option value="reserved">Reserved</option><option value="sold">Sold</option><option value="gone">Gone</option></select></div>
+    </div>
+    <div class="frow">
+      <div class="field"><label>£</label><input id="pMin" inputmode="numeric" placeholder="min"><span class="dim">–</span><input id="pMax" inputmode="numeric" placeholder="max"></div>
+      <div class="field"><label>Year</label><input id="yMin" inputmode="numeric" placeholder="from" style="width:56px"><span class="dim">–</span><input id="yMax" inputmode="numeric" placeholder="to" style="width:56px"></div>
+      <div class="field"><label>Miles ≤</label><input id="mMax" inputmode="numeric" placeholder="any"></div>
+      <div class="field"><label for="sort">Sort</label><select id="sort">
+        <option value="price-asc">Price, low first</option><option value="price-desc">Price, high first</option>
+        <option value="move-asc">Biggest cut, 30 days</option><option value="move-desc">Biggest rise, 30 days</option><option value="week-asc">Biggest cut, 7 days</option><option value="pos-asc">Cheapest vs comparable cars</option><option value="risk-desc">Highest cut risk</option>
+        <option value="vpd-desc">Most views/day</option><option value="miles-asc">Lowest miles</option>
+        <option value="year-desc">Newest</option><option value="age-desc">Longest listed</option><option value="added-desc">Recently added</option></select></div>
+      <span class="seg" id="viewMode"><button class="on" data-v="cards" type="button">Cards</button><button data-v="table" type="button">Table</button></span>
+      <button class="linkbtn" id="reset" type="button">Reset</button>
+      <button class="linkbtn" id="share" type="button">Copy search link</button>
+      <span class="count" id="count"></span>
+    </div>
+  </div>
+  <div id="results"></div>
+</div></section>
+
+<footer><div class="wrap"><span id="foot"></span><span><a href="https://github.com/spridgehub/gated/issues" target="_blank" rel="noopener">Crew requests on GitHub</a></span></div></footer>
+<div id="tip" hidden></div>
+
+<dialog id="dAdd"><form method="dialog" id="fAdd">
+  <div class="kicker">New listing</div><h3>Add a car</h3>
+  <p>Fill in what the advert says. Continue opens a ready-filled request on GitHub (you'll need to be signed in); once it's applied the car shows up here within a few minutes.</p>
+  <label class="fl">Listing link<input name="url" type="url" required placeholder="https://www.pistonheads.com/buy/listing/..."></label>
+  <label class="fl">Your name for it<input name="name" required maxlength="120" placeholder="Napier Green 675LT, Club Sport"></label>
+  <div class="f2"><label class="fl">Model<select name="sector" id="addSector"></select></label><label class="fl">Seller<input name="seller"></label></div>
+  <div class="f3"><label class="fl">Asking £<input name="price" inputmode="numeric"></label><label class="fl">Views<input name="views" inputmode="numeric"></label><label class="fl">Year<input name="year" inputmode="numeric"></label></div>
+  <div class="f2"><label class="fl">Mileage<input name="mileage" inputmode="numeric"></label><label class="fl">Location<input name="location"></label></div>
+  <div class="fl">Groups<div class="picks" id="addGroups"></div></div>
+  <label class="fl">Notes<textarea name="notes" rows="2" placeholder="Spec, history, anything to check"></textarea></label>
+  <div class="err" id="addErr"></div>
+  <div class="acts2"><span class="sp"></span><button class="btn btn-ghost" value="cancel" formnovalidate>Cancel</button><button class="btn btn-accent" value="ok">Continue on GitHub</button></div>
+</form></dialog>
+
+<dialog id="dLog"><form method="dialog" id="fLog">
+  <div class="kicker" id="logKick"></div><h3 id="logTitle">Log today</h3>
+  <p id="logSub"></p>
+  <div class="f3"><label class="fl">Asking £<input name="price" inputmode="numeric"></label><label class="fl">Views<input name="views" inputmode="numeric"></label>
+    <label class="fl">Status<select name="status"><option>No change</option><option>live</option><option>reserved</option><option>sold</option><option>gone</option></select></label></div>
+  <label class="fl">Note<input name="note" maxlength="300"></label>
+  <div class="hist" id="logHist"></div>
+  <div class="acts2"><span class="sp"></span><button class="btn btn-ghost" value="cancel" formnovalidate>Close</button><button class="btn btn-accent" value="ok">Continue on GitHub</button></div>
+</form></dialog>
+
+<dialog id="dGroup"><form method="dialog" id="fGroup">
+  <div class="kicker">Link cars together</div><h3 id="grpTitle">New group</h3>
+  <label class="fl">Group name<input name="name" required maxlength="60" placeholder="Cars we'd actually buy"></label>
+  <label class="fl">What links them<input name="description" maxlength="300"></label>
+  <div class="fl">Cars<div class="carpick" id="grpCars"></div></div>
+  <div class="acts2"><span class="sp"></span><button class="btn btn-ghost" value="cancel" formnovalidate>Cancel</button><button class="btn btn-accent" value="ok">Continue on GitHub</button></div>
+</form></dialog>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const h=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const gbp=n=>n==null?"–":"£"+Math.round(n).toLocaleString("en-GB");
+const gbpk=n=>n==null?"–":n>=1e6?"£"+(n/1e6).toFixed(2)+"m":"£"+Math.round(n/1000)+"k";
+const pct=(n,d=1)=>n==null||!isFinite(n)?"–":(n>0?"+":n<0?"−":"")+Math.abs(n*100).toFixed(d)+"%";
+const DAY=864e5, NDAYS=30;
+let S, heatMode="price", heatBy="sector", openRows=new Set();
+const F={q:"",m:"",g:"",st:"",pmin:"",pmax:"",ymin:"",ymax:"",mmax:"",sort:"price-asc",v:"cards"};
+
+/* ---------- maths ---------- */
+const dayStr=d=>d.toISOString().slice(0,10);
+const at=d=>new Date(d+"T12:00:00Z");
+const diffDays=(a,b)=>Math.round((at(b)-at(a))/DAY);
+const days=()=>Array.from({length:NDAYS},(_,i)=>dayStr(new Date(at(S.today)-(NDAYS-1-i)*DAY)));
+const median=a=>{const s=a.filter(x=>x!=null).sort((x,y)=>x-y);if(!s.length)return null;const m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const mean=a=>{const s=a.filter(x=>x!=null);return s.length?s.reduce((x,y)=>x+y,0)/s.length:null};
+const live=c=>c.status==="live"||c.status==="reserved";
+
+function enrich(c){
+  const sn=c.snaps.slice().sort((a,b)=>a.day<b.day?-1:1);
+  const P=sn.filter(s=>s.price!=null), V=sn.filter(s=>s.views!=null);
+  c.price=P.at(-1)?.price??null; c.firstPrice=P[0]?.price??null;
+  c.chg=c.price&&c.firstPrice?c.price/c.firstPrice-1:null;
+  c.views=V.at(-1)?.views??null;
+  c.pDay={}; c.vDay={}; c.spike={};
+  for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i];if(b.price!==a.price)c.pDay[b.day]=(c.pDay[b.day]||0)+(b.price/a.price-1)}
+  for(let i=1;i<V.length;i++){const a=V[i-1],b=V[i],g=Math.max(0,b.views-a.views),n=Math.max(1,diffDays(a.day,b.day));
+    for(let k=0;k<n;k++)c.vDay[dayStr(new Date(at(b.day)-k*DAY))]=g/n;
+    if(n===1&&(g>=25||(a.views>0&&g/a.views>=.15)))c.spike[b.day]=true}
+  c.vpd=mean(Object.entries(c.vDay).sort().slice(-7).map(e=>e[1]));
+  c.firstSeen=sn[0]?.day||c.added_at.slice(0,10);
+  c.age=diffDays(c.listed_at?c.listed_at.slice(0,10):c.firstSeen,S.today);
+  c.listedKnown=!!c.listed_at;
+  // where this car's asking price has been, and how it moved over the last week and month
+  c.P=P; c.lo=P.length?Math.min(...P.map(s=>s.price)):null; c.hi=P.length?Math.max(...P.map(s=>s.price)):null;
+  c.asOf=d=>{let p=null;for(const s of P){if(s.day<=d)p=s.price;else break}return p};
+  const ago=n=>c.asOf(dayStr(new Date(at(S.today)-n*DAY)))??c.firstPrice;
+  const hist=P.length>1&&P[0].day<S.today;
+  c.chg7=hist&&ago(7)?c.price/ago(7)-1:null; c.chg30=hist&&ago(30)?c.price/ago(30)-1:null;
+  c.goneOn=sn.find(s=>s.status==="sold"||s.status==="gone")?.day||null;
+  c.cut30=Object.entries(c.pDay).some(([d,v])=>v<0&&diffDays(d,S.today)<=30);
+  c.hay=[c.name,c.sector,c.seller,c.location,c.notes,c.year,c.status,...c.groups.map(gName)].join(" ").toLowerCase();
+  return c;
+}
+const gName=id=>S.groups.find(g=>g.id===id)?.name||"";
+const liveOn=(c,d)=>c.firstSeen<=d&&(!c.goneOn||c.goneOn>d);
+
+/* Market maths for a set of cars.
+   Index: chain-linked repeat-car price index, so a cheap car arriving or a dear one selling doesn't read as a
+   market move. Each day's step is the average log change of cars priced on both days.
+   Band: floor, median and ceiling of the asks live on each day (where prices have been).
+   Projection: the index's recent trend carried 30 days forward, with a band from its day-to-day noise.
+   It's a trend read, not a valuation; it needs 7 days of checks before it's shown. */
+function stats(cars){
+  const D=days(), first=cars.map(c=>c.firstSeen).sort()[0]||S.today;
+  const idx=[], band=[]; let lnI=0, prev=null;
+  for(const d of D){
+    if(d<first){idx.push(null);band.push(null);continue}
+    const L=cars.filter(c=>liveOn(c,d)&&c.asOf(d)!=null), pr=L.map(c=>c.asOf(d));
+    band.push(pr.length?{lo:Math.min(...pr),md:median(pr),hi:Math.max(...pr),n:pr.length}:null);
+    if(prev){const r=cars.map(c=>{const a=c.asOf(prev),b=c.asOf(d);return a&&b&&liveOn(c,d)?Math.log(b/a):null}).filter(x=>x!=null);if(r.length)lnI+=mean(r)}
+    idx.push(lnI);prev=d;
+  }
+  const n=idx.filter(x=>x!=null).length, last=idx.at(-1)??0;
+  const back=k=>{const i=Math.max(idx.findIndex(x=>x!=null),idx.length-1-k);return idx[i]??0};
+  const B=band.filter(Boolean);
+  const out={idx,band,n,chg7:n>1?Math.exp(last-back(7))-1:null,chg30:n>1?Math.exp(last-back(30))-1:null,
+    lo30:B.length?Math.min(...B.map(b=>b.lo)):null,hi30:B.length?Math.max(...B.map(b=>b.hi)):null,proj:null};
+  if(n>=7){
+    const pts=idx.map((y,i)=>y==null?null:[i,y]).filter(Boolean);
+    const mx=mean(pts.map(p=>p[0])),my=mean(pts.map(p=>p[1]));
+    const sxx=pts.reduce((a,p)=>a+(p[0]-mx)**2,0),b=pts.reduce((a,p)=>a+(p[0]-mx)*(p[1]-my),0)/sxx;
+    const res=pts.map(p=>p[1]-(my+b*(p[0]-mx))), s=Math.sqrt(res.reduce((a,r)=>a+r*r,0)/Math.max(1,pts.length-2));
+    const steps=pts.slice(1).map((p,i)=>p[1]-pts[i][1]), sd=Math.sqrt(mean(steps.map(x=>x*x))||0);
+    const w=1.64*(sd*Math.sqrt(30)+s/Math.sqrt(sxx)*30);
+    out.proj={mid:Math.exp(30*b)-1,lo:Math.exp(30*b-w)-1,hi:Math.exp(30*b+w)-1,conf:n<14?"Low":n<30?"Medium":"Good"};
+  }
+  const L=cars.filter(live), wkAgo=dayStr(new Date(at(S.today)-7*DAY));
+  out.live=L.length; out.liveWk=cars.filter(c=>liveOn(c,wkAgo)).length;
+  out.cutShare=L.length?L.filter(c=>c.cut30).length/L.length:0;
+  out.ageMed=median(L.filter(c=>c.listedKnown).map(c=>c.age));
+  out.vpd=L.reduce((a,c)=>a+(c.vpd||0),0);
+  out.median=median(L.map(c=>c.price));
+  return out;
+}
+/* Cut risk for one car, from what the advert tells us: priced well above its model's median, listed a long
+   time, fewer views than its peers, or already cut once this month. A pointer for what to watch, not a forecast. */
+function cutRisk(c,st){
+  if(!live(c)||c.price==null)return null;
+  const why=[];
+  if(st.median&&c.price>=st.median*1.1)why.push(`${pct(c.price/st.median-1,0)} above comparable cars`);
+  if(c.listedKnown&&c.age>60)why.push(`listed ${c.age} days`);
+  const peers=S.cars.filter(x=>x.sector===c.sector&&live(x)&&x.vpd!=null).map(x=>x.vpd);
+  if(c.vpd!=null&&peers.length>2&&c.vpd<median(peers)*.6)why.push("views lag its peers");
+  if(c.cut30)why.push("already cut this month");
+  const pts=why.length+(c.listedKnown&&c.age>180?1:0);   // a listing past six months counts double
+  const lvl=pts>=3?"High":pts===2?"Medium":"Low";
+  return {lvl,why};
+}
+function rows(by){
+  if(by==="group")return S.groups.map(g=>({key:"g"+g.id,label:g.name,cars:S.cars.filter(c=>c.groups.includes(g.id))}));
+  return S.sectors.map(s=>({key:"s"+s,label:s,cars:S.cars.filter(c=>c.sector===s)})).filter(r=>r.cars.length);
+}
+
+/* ---------- colour (family only: blue = firmer/more, pale = softer) ---------- */
+const mix=(a,b,t)=>`color-mix(in oklab, var(${b}) ${Math.round(t*100)}%, var(${a}))`;
+function pCol(v){if(v==null)return null;if(Math.abs(v)<.0005)return "var(--deck-up)";return mix("--deck-up",v>0?"--accent":"--pale",Math.min(1,.3+Math.abs(v)/.05*.7))}
+let vMax=5;const vCol=v=>v==null?null:mix("--pit","--accent",Math.min(1,.12+.88*Math.sqrt(v/vMax)));
+
+/* ---------- hero ---------- */
+function renderHero(){
+  const L=S.cars.filter(live), wk=dayStr(new Date(at(S.today)-7*DAY));
+  const cuts=S.cars.filter(c=>Object.entries(c.pDay).some(([d,v])=>d>wk&&v<0)).length;
+  const rises=S.cars.filter(c=>Object.entries(c.pDay).some(([d,v])=>d>wk&&v>0)).length;
+  const tight=rows("sector").filter(r=>r.cars.filter(live).length<=3);
+  const all=stats(S.cars);
+  const first=S.cars.map(c=>c.firstSeen).sort()[0];
+  $("#asof").textContent=`UK market · updated ${new Date(S.built).toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}`;
+  $("#ticker").innerHTML=[
+    [L.length,"live cars"],[gbpk(L.reduce((x,c)=>x+(c.price||0),0)),"total asking"],
+    [`${cuts}<small>cut</small> ${rises}<small>up</small>`,"price moves this week"],
+    [all.chg7==null?"–":`<span style="${all.chg7>0?"color:var(--accent-ink)":all.chg7<0?"color:var(--pale)":""}">${pct(all.chg7)}</span>`,"market, last 7 days"],
+    [all.chg30==null?"–":`<span style="${all.chg30>0?"color:var(--accent-ink)":all.chg30<0?"color:var(--pale)":""}">${pct(all.chg30)}</span>`,"market, last 30 days"],
+    [tight.length,"models with ≤3 for sale"],
+    [diffDays(first,S.today)+1,"days tracked"],
+  ].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("");
+  $("#quick").innerHTML=S.sectors.filter(s=>S.cars.some(c=>c.sector===s)).map(s=>`<button class="chip" type="button" data-qm="${h(s)}">${h(s)} <span class="n">${S.cars.filter(c=>c.sector===s&&live(c)).length}</span></button>`).join("");
+}
+
+/* ---------- heat ---------- */
+function aggDay(cars,d){
+  if(heatMode==="price"){const has=cars.filter(c=>c.price!=null&&c.firstSeen<d);return has.length?has.reduce((x,c)=>x+(c.pDay[d]||0),0)/has.length:null}
+  const v=cars.map(c=>c.vDay[d]).filter(x=>x!=null);return v.length?v.reduce((x,y)=>x+y,0):null;
+}
+function renderHeat(){
+  const D=days(), R=rows(heatBy), cols=`grid-template-columns:repeat(${NDAYS},1fr)`;
+  vMax=Math.max(5,...S.cars.flatMap(c=>D.map(d=>c.vDay[d]||0)));
+  const span=diffDays(S.cars.map(c=>c.firstSeen).sort()[0],S.today)+1;
+  $("#heatNote").hidden=span>3;
+  $("#heatNote").textContent=`Day ${span} of tracking. Each column is a day; colour arrives the first time a car's asking price moves or its view count climbs, so the map fills in from the right as the crew log updates.`;
+  const cell=(v,d,t,sp)=>{const c=heatMode==="price"?pCol(v):vCol(v);return `<i class="${c?"v":""}${sp?" sp":""}" style="${c?"background:"+c:""}" data-t="${h(t)}"></i>`};
+  let out="";
+  for(const r of R){
+    const o=openRows.has(r.key);
+    const last=heatMode==="price"?stats(r.cars).chg30:r.cars.reduce((x,c)=>x+(c.vpd||0),0);
+    out+=`<div class="lab ${o?"openrow":""}" data-row="${h(r.key)}"><span class="tw">▶</span>${h(r.label)} <span class="n">${r.cars.length}</span></div>`;
+    out+=`<div class="cells" style="${cols}">${D.map(d=>{const v=aggDay(r.cars,d);return cell(v,d,`${r.label} · ${fmtD(d)}: ${v==null?"no data yet":heatMode==="price"?"average move "+pct(v,2):Math.round(v)+" views"}`,heatMode==="views"&&r.cars.some(c=>c.spike[d]))}).join("")}</div>`;
+    out+=`<div class="now ${heatMode==="price"&&last?last>0?"up":"down":""}">${heatMode==="price"?pct(last):last?Math.round(last)+"/d":"–"}</div>`;
+    if(o)for(const c of r.cars){
+      out+=`<div class="lab carrow" title="${h(c.name)}">${h(c.name)}</div><div class="cells" style="${cols}">${D.map(d=>{
+        const v=heatMode==="price"?(d>c.firstSeen&&c.price!=null?(c.pDay[d]||0):null):(c.vDay[d]??null);
+        return cell(v,d,`${c.name} · ${fmtD(d)}: ${v==null?"no data yet":heatMode==="price"?(v?pct(v,2):"no change"):Math.round(v)+" views"+(c.spike[d]?" · spike":"")}`,heatMode==="views"&&c.spike[d])}).join("")}</div>`;
+      out+=`<div class="now ${heatMode==="price"&&c.chg?c.chg>0?"up":"down":""}" style="font-size:14px">${heatMode==="price"?pct(c.chg30):c.vpd!=null?Math.round(c.vpd)+"/d":"–"}</div>`;
+    }
+  }
+  if(!R.length)out=`<div class="muted" style="grid-column:1/-1">No groups yet.</div>`;
+  out+=`<div></div><div class="axis" style="${cols}">${D.map((d,i)=>i%7===2?`<span style="grid-column:${i+1}/span 7">${fmtD(d)}</span>`:"").join("")}</div><div class="axis" style="display:block;text-align:right">${heatMode==="price"?"30 days":"views/day"}</div>`;
+  $("#heatGrid").innerHTML=out;
+  $("#legend").innerHTML=heatMode==="price"
+    ?`<span>Daily change in asking price (model and group rows average their cars)</span><span>cut</span><span class="ramp p"></span><span>rise</span><span class="dim">full strength at 5%</span>`
+    :`<span>Views gained per day</span><span>0</span><span class="ramp v"></span><span>${Math.round(vMax)}</span><span><span class="spk"></span> spike: +25 views or +15% in a day, often ahead of a weekend deposit</span>`;
+  let f;
+  if(heatMode==="price"){const m=R.map(r=>({r,m:stats(r.cars).chg30})).filter(x=>x.m).sort((a,b)=>Math.abs(b.m)-Math.abs(a.m));
+    f=m.length?`<b>${h(m[0].r.label)}</b> has moved most: ${pct(m[0].m)} over 30 days on the repeat-car index.`:"No asking price has moved yet. This is the baseline."}
+  else{const s=S.cars.filter(c=>c.vpd).sort((a,b)=>b.vpd-a.vpd);f=s.length?`<b>${h(s[0].name)}</b> is pulling the most traffic, ${Math.round(s[0].vpd)} views a day.`:"View momentum starts once a car has view counts logged on two days."}
+  $("#heatHead").innerHTML=f;
+}
+const fmtD=d=>at(d).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+
+/* ---------- models ---------- */
+function renderModels(){
+  $("#modelGrid").innerHTML=rows("sector").map(r=>{
+    const L=r.cars.filter(live), pr=L.map(c=>c.price).filter(x=>x!=null);
+    const lo=Math.min(...pr),hi=Math.max(...pr),md=median(pr),span=hi-lo||1;
+    const pos=v=>pr.length>1?((v-lo)/span*100).toFixed(1):50;
+    const st=stats(r.cars);
+    const col=v=>v>0?"color:var(--accent-ink)":v<0?"color:var(--pale)":"";
+    return `<button class="panel model ${F.m===r.label?"on":""}" type="button" data-qm="${h(r.label)}">
+      <div class="top"><div><div class="kicker" style="font-size:12px">${L.length<=3?'<span class="badge alert">Supply ≤3</span>':"&nbsp;"}</div><h3 style="margin-top:8px">${h(r.label)}</h3></div><div class="live">${L.length}<small>live</small></div></div>
+      ${pr.length?`<div><div class="strip">${L.filter(c=>c.price!=null).map(c=>`<i class="${c.status==="reserved"?"r":""}" style="left:${pos(c.price)}%" title="${h(c.name)} · ${gbp(c.price)}"></i>`).join("")}<span class="med" style="left:${pos(md)}%"></span></div>
+      <div class="range"><span>${gbpk(lo)}</span><span class="muted" style="font-size:13px">median ${gbpk(md)}</span><span>${gbpk(hi)}</span></div></div>`:`<div class="muted" style="font-size:14px">No live car with a price.</div>`}
+      <div><div class="k2">Where asks have been, 30 days · tap for a day</div>${ispark(medSeries(r.cars),{h:46,kind:"band",label:"Low, median and high ask by day"})}<div class="range" style="font-size:13px;margin-top:4px"><span>low ${gbpk(st.lo30)}</span><span class="muted">${st.n} day${st.n===1?"":"s"} of checks</span><span>high ${gbpk(st.hi30)}</span></div></div>
+      <div class="mstats"><div><b style="${col(st.chg7)}">${pct(st.chg7)}</b><span>7 days</span></div><div><b style="${col(st.chg30)}">${pct(st.chg30)}</b><span>30 days</span></div><div><b style="${st.proj?col(st.proj.mid):""}">${st.proj?pct(st.proj.mid):"–"}</b><span>next 30 days</span></div></div>
+    </button>`}).join("");
+  const med=s=>median(S.cars.filter(c=>c.sector===s&&live(c)).map(c=>c.price));
+  const pairs=[["Porsche 997.2 GT3 / RS","Porsche 991.1 GT3","997.2 GT3 RS to 991.1 GT3"],["Porsche 997.1 GT3 / RS","Porsche 991.1 GT3","997.1 to 991.1 GT3"],["Ferrari 430 Scuderia / 16M","Ferrari F430 manual","Scuderia/16M to F430 manual"]];
+  const hd=pairs.map(([a,b,l])=>{const x=med(a),y=med(b);return x&&y?`${l} <b>${(x/y).toFixed(2)}×</b>`:null}).filter(Boolean);
+  $("#halo").innerHTML=hd.length?`Halo drag, median asking price: ${hd.join(" &nbsp;·&nbsp; ")}`:"";
+}
+
+/* floor–ceiling band of live asks per day with the median line; one day of data shows as a single bar */
+function bandChart(st,h2=46){
+  const B=st.band, pts=B.map((b,i)=>b?{i,...b}:null).filter(Boolean);
+  if(!pts.length)return `<div class="muted" style="font-size:13px">No prices yet.</div>`;
+  const lo=Math.min(...pts.map(p=>p.lo)),hi=Math.max(...pts.map(p=>p.hi)),rg=hi-lo||1;
+  const X=i=>(i/(NDAYS-1)*100).toFixed(2), Y=v=>(h2-3-((v-lo)/rg)*(h2-6)).toFixed(1);
+  let svg;
+  if(pts.length===1){const p=pts[0];svg=`<rect x="${(+X(p.i)-1.4).toFixed(2)}" width="1.4" y="${Y(p.hi)}" height="${Math.max(2,Y(p.lo)-Y(p.hi))}" fill="var(--accent)" opacity=".35"/><rect x="${(+X(p.i)-1.4).toFixed(2)}" width="1.4" y="${Y(p.md)-1}" height="2" fill="var(--ink-1)"/>`}
+  else svg=`<polygon points="${pts.map(p=>X(p.i)+","+Y(p.hi)).join(" ")} ${pts.slice().reverse().map(p=>X(p.i)+","+Y(p.lo)).join(" ")}" fill="var(--accent)" opacity=".22"/><polyline points="${pts.map(p=>X(p.i)+","+Y(p.md)).join(" ")}" fill="none" stroke="var(--ink-1)" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`;
+  return `<svg class="band" viewBox="0 0 100 ${h2}" preserveAspectRatio="none" style="height:${h2}px"><line x1="0" x2="100" y1="${h2-1}" y2="${h2-1}" stroke="var(--line)" vector-effect="non-scaling-stroke"/>${svg}</svg>
+    <div class="range" style="font-size:13px;margin-top:4px"><span>low ${gbpk(st.lo30)}</span><span class="muted">${pts.length} day${pts.length>1?"s":""} of checks</span><span>high ${gbpk(st.hi30)}</span></div>`;
+}
+
+/* ---------- outlook ---------- */
+function renderOutlook(){
+  const R=rows("sector").map(r=>({r,st:stats(r.cars)}));
+  const col=v=>v>0?"color:var(--accent-ink)":v<0?"color:var(--pale)":"";
+  const drivers=st=>{const d=[];
+    if(st.live<=3)d.push(`only ${st.live} for sale`);
+    if(st.liveWk&&st.live!==st.liveWk)d.push(`supply ${st.live>st.liveWk?"up":"down"} ${Math.abs(st.live-st.liveWk)} this week`);
+    if(st.cutShare>=.25)d.push(`${Math.round(st.cutShare*100)}% cut this month`);
+    if(st.ageMed!=null)d.push(`median ${st.ageMed} days listed`);
+    if(st.vpd)d.push(`${Math.round(st.vpd)} views/day`);
+    return d.join(" · ")||"–"};
+  const days=R[0]?.st.n||0;
+  const firm=R.filter(x=>x.st.proj).sort((a,b)=>b.st.proj.mid-a.st.proj.mid);
+  $("#outHead").innerHTML=firm.length
+    ?`<b>${h(firm[0].r.label)}</b> has the firmest trend (${pct(firm[0].st.proj.mid)} over the next 30 days); <b>${h(firm.at(-1).r.label)}</b> the softest (${pct(firm.at(-1).st.proj.mid)}).`
+    :`Projections appear after 7 days of morning checks (day ${days} so far). Until then, supply and listing age are the signals to watch.`;
+  $("#outTable").innerHTML=`<thead><tr><th>Model</th><th class="r">Live</th><th class="r">Median now</th><th class="r">30-day range</th><th class="r">7 days</th><th class="r">30 days</th><th class="r">Next 30 days</th><th>Confidence</th><th>What's driving it</th></tr></thead><tbody>${R.map(({r,st})=>`<tr>
+    <td><button class="linkbtn" style="color:var(--ink-1);font-weight:550;padding:0" data-qm="${h(r.label)}" type="button">${h(r.label)}</button></td>
+    <td class="r f">${st.live}</td><td class="r f">${gbpk(st.median)}</td><td class="r f">${gbpk(st.lo30)}–${gbpk(st.hi30)}</td>
+    <td class="r f" style="${col(st.chg7)}">${pct(st.chg7)}</td><td class="r f" style="${col(st.chg30)}">${pct(st.chg30)}</td>
+    <td class="r f" style="${st.proj?col(st.proj.mid):""}">${st.proj?`${pct(st.proj.mid)}<span class="sub">${pct(st.proj.lo,0)} to ${pct(st.proj.hi,0)}</span>`:`<span class="dim" style="font:500 12.5px var(--font-ui)">after 7 days</span>`}</td>
+    <td>${st.proj?`<span class="badge">${st.proj.conf}</span>`:"–"}</td><td class="muted" style="font-size:13px">${drivers(st)}</td></tr>`).join("")}</tbody>`;
+}
+
+/* ---------- interactive sparklines ----------
+   A series is [{d, v, lo?, hi?, n?}]. Price lines step (asks change in jumps, not slopes), dots mark the days a
+   price moved, and hovering or tapping reads off that day's value; inside a car card the big price follows along. */
+const SPK=[];
+function ispark(series,{h:H=34,kind="price",label=""}={}){
+  const pts=series.filter(p=>p.v!=null);
+  const id=SPK.push({series,kind,label})-1;
+  if(!pts.length)return `<div class="isp" data-sp="${id}" style="height:${H}px"><span class="one">no price yet</span></div>`;
+  const vals=pts.flatMap(p=>[p.v,p.lo??p.v,p.hi??p.v]),lo=Math.min(...vals),hi=Math.max(...vals),rg=hi-lo||1,n=series.length;
+  const X=i=>n>1?i/(n-1)*100:50, Y=v=>(H-4-((v-lo)/rg)*(H-8));
+  const up=pts.at(-1).v>pts[0].v, down=pts.at(-1).v<pts[0].v, col=up?"var(--accent)":down?"var(--pale)":"var(--ink-3)";
+  let body="", marks="";
+  if(kind==="band"&&pts.length>1){
+    const P=series.map((p,i)=>p.v==null?null:{i,...p}).filter(Boolean);
+    body+=`<polygon points="${P.map(p=>X(p.i)+","+Y(p.hi)).join(" ")} ${P.slice().reverse().map(p=>X(p.i)+","+Y(p.lo)).join(" ")}" fill="var(--accent)" opacity=".2"/>`;
+  }
+  if(pts.length>1){
+    let d="";series.forEach((p,i)=>{if(p.v==null)return;const x=X(i).toFixed(2),y=Y(p.v).toFixed(1);d+=d?(kind==="price"?`H${x}V${y}`:`L${x},${y}`):`M${x},${y}`});
+    body+=`<path class="ln" d="${d}" stroke="${kind==="band"?"var(--ink-1)":col}"/>`;
+    if(kind==="price")series.forEach((p,i)=>{const q=series[i-1];if(q&&q.v!=null&&p.v!=null&&q.v!==p.v)marks+=`<i class="chg" style="left:${X(i)}%;top:${Y(p.v)}px;background:${p.v>q.v?"var(--accent)":"var(--pale)"}"></i>`});
+  }else{
+    const p=pts[0];body+=kind==="band"&&p.hi!==p.lo?`<line x1="50" x2="50" y1="${Y(p.hi)}" y2="${Y(p.lo)}" stroke="var(--accent)" stroke-width="4" opacity=".35" vector-effect="non-scaling-stroke"/>`:"";
+    marks+=`<i class="chg" style="left:50%;top:${Y(p.v)}px;background:${col}"></i><span class="one">1 check so far</span>`;
+  }
+  return `<div class="isp" data-sp="${id}" style="height:${H}px" title="${h(label||"Hover or tap for prices")}"><svg class="${pts.length>1?"draw":""}" viewBox="0 0 100 ${H}" preserveAspectRatio="none" style="height:${H}px">${body}<line class="cur" x1="0" x2="0" y1="0" y2="${H}"/></svg>${marks}<span class="dot"></span></div>`;
+}
+const trailDays=(from)=>{const D=days();return D.filter(d=>d>=from)};
+const carSeries=c=>trailDays(c.firstSeen).map(d=>({d,v:liveOn(c,d)||d===c.goneOn?c.asOf(d):null}));
+const medSeries=cars=>{const first=cars.map(c=>c.firstSeen).sort()[0]||S.today;return trailDays(first).map(d=>{const pr=cars.filter(c=>liveOn(c,d)).map(c=>c.asOf(d)).filter(x=>x!=null);return {d,v:median(pr),lo:pr.length?Math.min(...pr):null,hi:pr.length?Math.max(...pr):null,n:pr.length}})};
+function spTip(sp,i){
+  const p=sp.series[i];if(!p||p.v==null)return `<span class="muted">${fmtD(p?.d||S.today)} · no price</span>`;
+  const prev=sp.series.slice(0,i).reverse().find(q=>q.v!=null), first=sp.series.find(q=>q.v!=null), last=[...sp.series].reverse().find(q=>q.v!=null);
+  const ch=(a,b)=>{const r=b/a-1;return Math.abs(r)<.0005?"":` <span class="${r>0?"up":"down"}">${pct(r)}</span>`};
+  if(sp.kind==="band")return `${fmtD(p.d)} · <b>${gbpk(p.v)}</b> median<br>${gbpk(p.lo)} to ${gbpk(p.hi)} across ${p.n} car${p.n===1?"":"s"}${prev?"<br>day before"+ch(prev.v,p.v):""}`;
+  return `${fmtD(p.d)} · <b>${gbp(p.v)}</b>${prev&&prev.v!==p.v?`<br>${p.v>prev.v?"up":"down"} ${gbp(Math.abs(p.v-prev.v))} on the day${ch(prev.v,p.v)}`:""}${last&&p!==last&&last.v!==p.v?`<br>now ${gbp(last.v)}${ch(p.v,last.v)}`:""}${first&&p!==first&&first.v!==p.v&&first!==prev?`<br>first seen ${gbp(first.v)}`:""}`;
+}
+let spPinned=null;
+function spMove(el,e){
+  const sp=SPK[+el.dataset.sp];if(!sp)return;
+  const r=el.getBoundingClientRect(),n=sp.series.length,frac=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
+  let i=n>1?Math.round(frac*(n-1)):0;
+  if(sp.series[i]?.v==null){const near=sp.series.map((p,k)=>p.v==null?null:k).filter(k=>k!=null).sort((a,b)=>Math.abs(a-i)-Math.abs(b-i));if(near.length)i=near[0]}
+  const p=sp.series[i],x=n>1?i/(n-1):.5;
+  el.classList.add("on");
+  const cur=el.querySelector(".cur");if(cur){cur.setAttribute("x1",x*100);cur.setAttribute("x2",x*100);cur.style.opacity=1}
+  const dot=el.querySelector(".dot"),svg=el.querySelector("svg");
+  if(dot&&svg&&p?.v!=null){const vals=sp.series.filter(q=>q.v!=null).flatMap(q=>[q.v,q.lo??q.v,q.hi??q.v]),lo=Math.min(...vals),hi=Math.max(...vals),H=r.height;
+    dot.style.left=x*100+"%";dot.style.top=(H-4-((p.v-lo)/(hi-lo||1))*(H-8))+"px"}
+  tip.innerHTML=spTip(sp,i);tip.hidden=false;
+  const tx=Math.min(innerWidth-tip.offsetWidth-8,Math.max(8,e.clientX-tip.offsetWidth/2));
+  tip.style.left=tx+"px";tip.style.top=Math.max(8,r.top-tip.offsetHeight-10)+"px";
+  // inside a car card, the big price follows the cursor
+  const big=el.closest(".car")?.querySelector(".pricev");
+  if(big&&p?.v!=null){big.dataset.orig??=big.textContent;big.textContent=gbp(p.v);big.classList.toggle("scrub",p.d!==S.today)}
+}
+function spOut(el){
+  el.classList.remove("on");const cur=el.querySelector(".cur");if(cur)cur.style.opacity=0;tip.hidden=true;
+  const big=el.closest(".car")?.querySelector(".pricev");if(big&&big.dataset.orig){big.textContent=big.dataset.orig;delete big.dataset.orig;big.classList.remove("scrub")}
+}
+document.addEventListener("pointermove",e=>{const el=e.target.closest?.(".isp");if(el&&e.pointerType==="mouse")spMove(el,e)});
+document.addEventListener("pointerout",e=>{const el=e.target.closest?.(".isp");if(el&&e.pointerType==="mouse"&&!el.contains(e.relatedTarget))spOut(el)});
+document.addEventListener("pointerdown",e=>{const el=e.target.closest?.(".isp");
+  if(spPinned&&spPinned!==el){spOut(spPinned);spPinned=null}
+  if(el&&e.pointerType!=="mouse"){spPinned=el;spMove(el,e);
+    const mv=ev=>spMove(el,ev),up=()=>{removeEventListener("pointermove",mv)};addEventListener("pointermove",mv);addEventListener("pointerup",up,{once:true})}});
+addEventListener("scroll",()=>{if(spPinned){spOut(spPinned);spPinned=null}},{passive:true});
+
+/* ---------- new listings ---------- */
+let nlDays=7, nlAll=false;
+const sourceOf=u=>{try{const h=new URL(u).hostname.replace(/^www\./,"");return h.includes("pistonheads")?"PistonHeads":h.includes("autotrader")?"AutoTrader":h.includes("collectingcars")?"Collecting Cars":h.includes("carandclassic")?"Car & Classic":h.split(".")[0]}catch(e){return ""}};
+// when the advert went up: the site's own date if we have it, otherwise the day the tracker first saw it (not the baseline day)
+function listedDay(c){const base=S.cars.map(x=>x.firstSeen).sort()[0];return c.listed_at?c.listed_at.slice(0,10):c.firstSeen!==base?c.firstSeen:null}
+function renderNewList(){
+  const L=S.cars.filter(c=>live(c)).map(c=>({c,d:listedDay(c)})).filter(x=>x.d&&diffDays(x.d,S.today)<=nlDays).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(b.c.price||0)-(a.c.price||0));
+  const lim=matchMedia("(max-width:760px)").matches?5:10, show=nlAll?L:L.slice(0,lim);
+  const ago=d=>{const n=diffDays(d,S.today);return n<=0?["Today",""]:n===1?["1","day"]:[String(n),"days"]};
+  const bySec={};L.forEach(x=>bySec[x.c.sector]=(bySec[x.c.sector]||0)+1);
+  const top=Object.entries(bySec).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([s,n])=>`${n} ${h(s.replace(/^(Ferrari|Porsche|McLaren|Audi|Aston Martin|BMW|Mercedes-AMG|Jaguar) /,""))}`).join(", ");
+  $("#nlHead").innerHTML=L.length?`<b>${L.length} car${L.length>1?"s":""}</b> listed in the last ${nlDays} days${top?`: ${top}`:""}. Each one links straight to the original advert.`:`No new adverts in the last ${nlDays} days. Try a longer window.`;
+  $("#nlList").innerHTML=show.map(({c,d})=>{const [n,u]=ago(d);return `<div class="panel nl">
+    <div class="age"><b>${n}</b><span>${u||"&nbsp;"}</span></div>
+    <div class="nm"><a href="${h(c.url)}" target="_blank" rel="noopener">${h(c.name)}</a></div>
+    <div class="rt"><b>${c.price?gbp(c.price):"POA"}</b><a class="btn btn-accent btn-sm" href="${h(c.url)}" target="_blank" rel="noopener">View advert ↗</a></div>
+    <div class="meta"><span class="src">${h(sourceOf(c.url))}</span>${[c.sector.replace(/^(Ferrari|Porsche|McLaren|Audi|Aston Martin|BMW|Mercedes-AMG|Jaguar) /,""),c.mileage!=null?c.mileage.toLocaleString("en-GB")+" mi":null,[c.seller,c.location].filter(Boolean).join(", "),"listed "+fmtD(d)].filter(Boolean).map(h).join(" · ")}${c.status==="reserved"?' · <span class="badge reserved">reserved</span>':""}</div>
+  </div>`}).join("")||`<div class="muted">Nothing new in this window.</div>`;
+  $("#nlMore").hidden=L.length<=lim;$("#nlMore").textContent=nlAll?"Show fewer":`Show all ${L.length}`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-nl]");if(!b)return;nlDays=+b.dataset.nl;nlAll=false;$$("#nlDays button").forEach(x=>x.classList.toggle("on",x===b));renderNewList()});
+
+/* ---------- price map ---------- */
+const BINS=[40,60,75,90,110,130,160,200,250,300,350,400,475,550,650,800,1000,1400].map(k=>k*1000);
+let pmMode="now", pmSel=null;
+const binOf=v=>{for(let i=0;i<BINS.length-1;i++)if(v<BINS[i+1])return i;return BINS.length-2};
+const bandLabel=i=>`${gbpk(BINS[i])}–${gbpk(BINS[i+1])}`;
+function renderPriceMap(){
+  const R=rows("sector").filter(r=>r.cars.some(live)), nb=BINS.length-1, cols=`grid-template-columns:repeat(${nb},1fr)`;
+  const grid=R.map(r=>{
+    const cells=Array.from({length:nb},()=>[]);
+    for(const c of r.cars){
+      if(pmMode==="now"){if(live(c)&&c.price!=null)cells[binOf(c.price)].push(c)}
+      else{const ps=c.P.filter(s=>diffDays(s.day,S.today)<=30).map(s=>s.price);if(!ps.length)continue;
+        for(let i=binOf(Math.min(...ps));i<=binOf(Math.max(...ps));i++)cells[i].push(c)}
+    }
+    const pr=r.cars.filter(c=>live(c)&&c.price!=null).map(c=>c.price);
+    return {r,cells,md:pr.length?binOf(median(pr)):-1,lo:pr.length?Math.min(...pr):null,hi:pr.length?Math.max(...pr):null};
+  });
+  const mx=Math.max(1,...grid.flatMap(g=>g.cells.map(c=>c.length)));
+  let out="";
+  for(const g of grid){
+    out+=`<div class="lab" data-qm="${h(g.r.label)}" title="${h(g.r.label)}">${h(g.r.label.replace(/^(Ferrari|Porsche|McLaren|Audi|Aston Martin|BMW|Mercedes-AMG|Jaguar) /,"").replace(" / ","/").replace("GT3 RS 4.0","RS 4.0"))}<span class="n">${g.r.cars.filter(live).length}</span></div>`;
+    out+=`<div class="cells" style="${cols}">${g.cells.map((cs,i)=>{const n=cs.length,col=n?mix("--pit","--accent",.28+.72*n/mx):"";
+      return `<i class="${n?"v":""}${i===g.md?" md":""}${pmSel===g.r.label+"|"+i?" sel":""}" style="${col?"background:"+col:""}" data-pmc="${h(g.r.label)}|${i}" data-t="${h(`${g.r.label} · ${bandLabel(i)}: ${n?n+" car"+(n>1?"s":"")+" · "+cs.map(c=>`${c.name} ${gbpk(c.price)}`).join(", "):"none"}${i===g.md?" · median band":""}`)}"></i>`}).join("")}</div>`;
+    out+=`<div class="rng">${g.lo==null?"–":g.lo===g.hi?gbpk(g.lo):`${gbpk(g.lo)}–${gbpk(g.hi)}`}</div>`;
+  }
+  const ticks=[0,3,6,9,12,15].filter(i=>i<nb);
+  out+=`<div></div><div class="axis" style="${cols}">${ticks.map((i,k)=>`<span class="${k%2?"alt":""}" style="grid-column:${i+1}/span ${k%2?3:6}">${gbpk(BINS[i])}</span>`).join("")}</div><div></div>`;
+  $("#pmGrid").innerHTML=out;
+  $("#pmLegend").innerHTML=`<span>Cars per price band (bands widen as prices rise)</span><span>1</span><span class="ramp v" style="background:linear-gradient(90deg,${mix("--pit","--accent",.28)},var(--accent))"></span><span>${mx}</span><span><span style="display:inline-block;width:12px;height:12px;border:2px solid var(--ink-1);border-radius:3px;vertical-align:-2px"></span> median band</span><span class="dim">${matchMedia("(hover:hover)").matches?"Click a cell to see those cars":"Tap a cell, tap again to see those cars"}</span>`;
+  const wide=grid.filter(g=>g.lo&&g.hi>g.lo).sort((a,b)=>b.hi/b.lo-a.hi/a.lo)[0], tight=grid.filter(g=>g.lo&&g.r.cars.filter(live).length>=4).sort((a,b)=>a.hi/a.lo-b.hi/b.lo)[0];
+  $("#pmHead").innerHTML=pmMode==="now"
+    ?[wide?`Widest spread: <b>${h(wide.r.label)}</b>, ${gbpk(wide.lo)} to ${gbpk(wide.hi)}.`:"",tight?` Tightest: <b>${h(tight.r.label)}</b>, within ${pct(tight.hi/tight.lo-1,0).replace("+","")}.`:""].join("")
+    :"Every band each car's asking price has touched in the last 30 days. A car that's been cut lights up more than one band.";
+}
+document.addEventListener("click",e=>{
+  const m=e.target.closest("[data-pm]");if(m){pmMode=m.dataset.pm;$$("#pmMode button").forEach(b=>b.classList.toggle("on",b===m));renderPriceMap();return}
+  const c=e.target.closest("[data-pmc]");if(!c)return;
+  const key=c.dataset.pmc,[label,i]=[key.slice(0,key.lastIndexOf("|")),+key.slice(key.lastIndexOf("|")+1)];
+  const touch=!matchMedia("(hover:hover)").matches;
+  if(touch&&pmSel!==key){pmSel=key;renderPriceMap();const r=$(`[data-pmc="${CSS.escape(key)}"]`).getBoundingClientRect();
+    tip.textContent=c.dataset.t;tip.hidden=false;tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,r.left-tip.offsetWidth/2))+"px";tip.style.top=Math.max(8,r.top-tip.offsetHeight-8)+"px";return}
+  tip.hidden=true;pmSel=null;
+  Object.assign(F,{m:label,pmin:String(BINS[i]),pmax:String(BINS[i+1]-1),q:"",g:"",st:""});syncInputs();applyFilters(true);renderPriceMap();
+});
+$("#pmGrid")?.addEventListener("mousemove",e=>{const i=e.target.closest("i[data-t]");if(!i){tip.hidden=true;return}tip.textContent=i.dataset.t;tip.hidden=false;tip.style.left=Math.min(innerWidth-310,e.clientX+12)+"px";tip.style.top=e.clientY+14+"px"});
+$("#pmGrid")?.addEventListener("mouseleave",()=>tip.hidden=true);
+
+/* ---------- today's movers ---------- */
+let moversAll=false;
+function renderMovers(){
+  const allDays=[...new Set(S.cars.flatMap(c=>c.snaps.map(s=>s.day)))].sort();
+  const baseline=allDays[0], prev=allDays.filter(d=>d<S.today).at(-1);
+  const it=[];
+  for(const c of S.cars){
+    const snapT=c.snaps.find(s=>s.day===S.today);
+    const before=c.snaps.filter(s=>s.day<S.today).at(-1);
+    if(snapT&&before&&snapT.status&&before.status&&snapT.status!==before.status&&snapT.status!=="live")
+      it.push({c,rank:0,what:snapT.status==="gone"?"Advert gone":snapT.status==="sold"?"Sold":"Reserved",cls:snapT.status==="reserved"?"":"sold",big:gbpk(c.price),sub:`was ${before.status}`});
+    if(prev&&c.price!=null&&c.asOf(prev)!=null&&c.asOf(S.today)!==c.asOf(prev)){
+      const a=c.asOf(prev),r=c.price/a-1;
+      it.push({c,rank:1,abs:Math.abs(r),what:r<0?"Price cut":"Price rise",cls:r<0?"down":"up",big:pct(r),sub:`${gbp(c.price)}, was ${gbp(a)}`});
+    }
+    if(c.firstSeen===S.today&&S.today!==baseline){
+      // fresh on the market (listed in the last 3 days) vs an older advert the sweep has only just picked up
+      const fresh=!c.listed_at||diffDays(c.listed_at.slice(0,10),S.today)<=3;
+      it.push({c,rank:fresh?2:4,what:fresh?"New listing":"Now tracked",cls:fresh?"up":"",big:c.price?gbpk(c.price):"POA",
+        sub:c.added_by==="Discovery"?`found on PistonHeads${c.listed_at?", listed "+fmtD(c.listed_at.slice(0,10)):""}`:c.added_by?`added by ${c.added_by}`:""});
+    }
+    if(c.spike[S.today])it.push({c,rank:3,what:"View spike",cls:"up",big:"+"+Math.round(c.vDay[S.today]),sub:`${c.views?.toLocaleString("en-GB")} views in total`});
+  }
+  it.sort((a,b)=>a.rank-b.rank||(b.abs||0)-(a.abs||0));
+  const cuts=it.filter(x=>x.what==="Price cut").length, rises=it.filter(x=>x.what==="Price rise").length, status=it.filter(x=>x.rank===0).length, news=it.filter(x=>x.rank===2).length, picked=it.filter(x=>x.rank===4).length;
+  $("#todayKick").textContent=`Morning check · ${at(S.today).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}`;
+  let list=it;
+  if(it.length){
+    const big=it.find(x=>x.rank===1);
+    $("#todayHead").innerHTML=[cuts+rises?`${cuts+rises} price change${cuts+rises>1?"s":""} (${cuts} cut, ${rises} up)`:null,status?`${status} sold, reserved or gone`:null,news?`${news} new to market`:null,picked?`${picked} more picked up by the sweep`:null].filter(Boolean).join(" · ")+(big?`. Biggest: <b>${h(big.c.name)}</b> ${big.big}.`:".");
+  }else{
+    // first day (or a quiet one): what's worth knowing anyway
+    const viewed=S.cars.filter(c=>live(c)&&c.views!=null).sort((a,b)=>b.views-a.views).slice(0,3).map(c=>({c,what:"Most viewed",cls:"up",big:c.views.toLocaleString("en-GB"),sub:`views since listed ${c.age} days ago`}));
+    const stale=S.cars.filter(c=>live(c)&&c.listedKnown).sort((a,b)=>b.age-a.age).slice(0,3).map(c=>({c,what:"Longest listed",cls:"down",big:c.age+"d",sub:`${gbp(c.price)} · ${c.risk?c.risk.lvl.toLowerCase()+" cut risk":""}`}));
+    list=[...viewed,...stale];
+    $("#todayHead").innerHTML=prev?"No price changes, sales or new listings since the last check.":`First morning check done: ${S.cars.filter(live).length} live cars read. From tomorrow this lists every cut, rise, new listing and sale. For now, the most watched and the longest listed.`;
+  }
+  const lim=matchMedia("(max-width:760px)").matches?4:6, show=moversAll?list:list.slice(0,lim);
+  $("#movers").innerHTML=show.map(x=>`<div class="panel mover">
+    <div class="row1"><span class="what ${x.cls}">${x.what}</span><span class="big ${x.cls}">${x.big}</span></div>
+    <div class="nm"><a href="${h(x.c.url)}" target="_blank" rel="noopener">${h(x.c.name)}</a></div>
+    <div class="sub2">${h(x.sub)} · ${h(x.c.sector)}</div>
+    ${ispark(carSeries(x.c),{h:30,label:x.c.name})}
+  </div>`).join("");
+  $("#moreMovers").hidden=list.length<=lim;$("#moreMovers").textContent=moversAll?"Show fewer":`Show all ${list.length}`;
+}
+
+/* ---------- groups ---------- */
+function spark(cars,cls=""){
+  const D=days(), pts=D.map(d=>median(cars.map(c=>c.snaps.filter(s=>s.price!=null&&s.day<=d).at(-1)?.price)));
+  const v=pts.filter(x=>x!=null);
+  if(v.length<2||new Set(v).size<2)return `<svg class="${cls}" viewBox="0 0 100 34" preserveAspectRatio="none"><line x1="0" y1="17" x2="100" y2="17" stroke="var(--line-strong)" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/></svg>`;
+  const lo=Math.min(...v),hi=Math.max(...v),rg=hi-lo||1;
+  const p=pts.map((x,i)=>x==null?null:`${(i/(NDAYS-1)*100).toFixed(1)},${(31-((x-lo)/rg)*28).toFixed(1)}`).filter(Boolean);
+  return `<svg class="${cls}" viewBox="0 0 100 34" preserveAspectRatio="none"><polyline points="${p.join(" ")}" fill="none" stroke="${v.at(-1)>=v[0]?"var(--accent)":"var(--pale)"}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function renderGroups(){
+  $("#groupGrid").innerHTML=S.groups.map(g=>{
+    const cars=S.cars.filter(c=>c.groups.includes(g.id)), L=cars.filter(live), pr=L.map(c=>c.price).filter(x=>x!=null), st=stats(cars), m=st.chg30;
+    return `<div class="panel group ${F.g==g.id?"on":""}" data-qg="${g.id}" role="button" tabindex="0">
+      <div><h3>${h(g.name)}</h3><div class="desc">${h(g.description||"")}</div></div>
+      <div class="mstats" style="border:0;padding:0;grid-template-columns:repeat(4,1fr)"><div><b>${L.length}</b><span>live</span></div><div><b>${gbpk(pr.length?Math.min(...pr):null)}</b><span>floor</span></div><div><b>${gbpk(pr.length?Math.max(...pr):null)}</b><span>ceiling</span></div><div><b style="${m>0?"color:var(--accent-ink)":m<0?"color:var(--pale)":""}">${pct(m)}</b><span>30 days</span></div></div>
+      ${ispark(medSeries(cars),{h:38,kind:"band",label:"Median ask of this group"})}
+      <div class="foot"><span>by ${h(g.created_by||"?")}</span><button class="btn btn-ghost btn-sm" type="button" data-editg="${g.id}">Edit cars</button></div></div>`}).join("")||`<div class="muted">No groups yet.</div>`;
+}
+
+/* ---------- finder ---------- */
+function readHash(){
+  const m=location.hash.match(/^#cars\?(.*)$/);if(!m)return false;
+  const p=new URLSearchParams(m[1]);for(const k in F)if(p.has(k))F[k]=p.get(k);return true;
+}
+function writeHash(){
+  const p=new URLSearchParams();for(const k in F)if(F[k]&&!(k==="sort"&&F[k]==="price-asc")&&!(k==="v"&&F[k]==="cards"))p.set(k,F[k]);
+  const s=p.toString();history.replaceState(null,"",s?"#cars?"+s:location.pathname+location.search);
+}
+function syncInputs(){
+  $("#q").value=F.q;$("#fModel").value=F.m;$("#fGroup").value=F.g;$("#fStatus").value=F.st;$("#sort").value=F.sort;
+  $("#pMin").value=F.pmin;$("#pMax").value=F.pmax;$("#yMin").value=F.ymin;$("#yMax").value=F.ymax;$("#mMax").value=F.mmax;
+  $$("#viewMode button").forEach(b=>b.classList.toggle("on",b.dataset.v===F.v));
+}
+const n=v=>v===""?null:+String(v).replace(/[^\d.]/g,"")*(/k$/i.test(v)?1000:/m$/i.test(v)?1e6:1);
+function filtered(){
+  const terms=F.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const [pmin,pmax,ymin,ymax,mmax]=[F.pmin,F.pmax,F.ymin,F.ymax,F.mmax].map(n);
+  let cs=S.cars.filter(c=>terms.every(t=>c.hay.includes(t))&&(!F.m||c.sector===F.m)&&(!F.g||c.groups.includes(+F.g))&&(!F.st||c.status===F.st)
+    &&(pmin==null||(c.price??-1)>=pmin)&&(pmax==null||(c.price??1e12)<=pmax)&&(ymin==null||(c.year??0)>=ymin)&&(ymax==null||(c.year??1e4)<=ymax)&&(mmax==null||(c.mileage??1e9)<=mmax));
+  const [k,dir]=F.sort.split("-"), key={price:"price",move:"chg30",week:"chg7",vpd:"vpd",miles:"mileage",year:"year",age:"age",added:"id",risk:"riskN",pos:"pos"}[k];
+  cs.sort((a,b)=>{const x=a[key],y=b[key];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (x-y)*(dir==="asc"?1:-1)});
+  if(!F.st)cs.sort((a,b)=>(live(a)?0:1)-(live(b)?0:1));
+  return cs;
+}
+function mv(v,cls="mv"){return v?`<span class="${cls} ${v>0?"up":"down"}">${pct(v)}</span>`:`<span class="${cls}">${v===0?"0.0%":"–"}</span>`}
+// per-model stats once per render, and each car's position against its model
+// comparable cars: same model and same variant (16M vs Scuderia, RS 4.0 vs RS vs GT3, Spider vs coupe)
+function variant(c){const n=c.name+" "+(c.notes||"");
+  return /16M/i.test(n)?"16M":/RS 4\.0/i.test(n)?"RS 4.0":/GT3 RS|\bRS\b/.test(n)?"RS":/\bCSL\b/.test(n)?"CSL":/\bGTS\b|\bCRT\b/.test(n)?"GTS":/\bSVR\b/.test(n)?"SVR":/Spider|Spyder|convertible|cabrio/i.test(n)?"Spider":"base"}
+function scoreCars(){
+  const ST={},VT={};for(const r of rows("sector"))ST[r.label]=stats(r.cars);
+  for(const c of S.cars){
+    const peers=S.cars.filter(x=>x.sector===c.sector&&variant(x)===variant(c));
+    const key=c.sector+"|"+variant(c);
+    if(!(key in VT))VT[key]=peers.filter(live).length>=2?stats(peers):null;
+    const st=VT[key];c.st=ST[c.sector];c.peer=st;c.peerLabel="comparable";
+    c.risk=cutRisk(c,st||{median:null});c.riskN=c.risk?{Low:0,Medium:1,High:2}[c.risk.lvl]:null;
+    c.pos=st&&st.median&&c.price?c.price/st.median-1:null}
+}
+// the model's 30-day low–high as a track; this car's own range as a bar, today's ask as a dot
+function posTrack(c){
+  const st=c.st;if(!st||st.lo30==null||c.price==null)return "";
+  const lo=st.lo30,hi=st.hi30,rg=hi-lo||1,X=v=>Math.max(0,Math.min(100,(v-lo)/rg*100)).toFixed(1);
+  return `<div class="ptrack" title="Where this car sits in the ${h(c.sector)} range over 30 days"><span class="seg" style="left:${X(c.lo)}%;width:${Math.max(.8,X(c.hi)-X(c.lo))}%"></span>${c.peer?.median?`<span class="md" style="left:${X(c.peer.median)}%"></span>`:""}<i style="left:${X(c.price)}%"></i></div>
+    <div class="range" style="font-size:12.5px"><span>${gbpk(lo)}</span><span class="muted">${c.pos==null?"":Math.abs(c.pos)<.005?`at the ${c.peerLabel} median`:`${pct(c.pos,0)} vs ${c.peerLabel} median`}</span><span>${gbpk(hi)}</span></div>`;
+}
+/* what's happened to this advert, for the band across the top of its tile:
+   sold or removed beats reserved, which beats newly listed, which beats a price move in the last 7 days */
+function carState(c){
+  const ago=d=>{const n=diffDays(d,S.today);return n<=0?"today":n===1?"yesterday":`${n} days ago`};
+  if(c.status==="sold")return {k:"sold",label:`Sold${c.goneOn?" · "+fmtD(c.goneOn):""}`};
+  if(c.status==="gone")return {k:"gone",label:`Advert removed${c.goneOn?" · "+fmtD(c.goneOn):""}`};
+  if(c.status==="reserved")return {k:"reserved",label:"Reserved"};
+  const d=listedDay(c);
+  if(d&&diffDays(d,S.today)<=7)return {k:"new",label:`New listing · ${ago(d)}`};
+  const mv7=Object.entries(c.pDay).filter(([day])=>diffDays(day,S.today)<=7).sort().at(-1);
+  if(mv7){const [day,v]=mv7;return {k:v<0?"cut":"rise",label:`${v<0?"Price cut":"Price up"} ${pct(v)} · ${ago(day)}`}}
+  return null;
+}
+const stateBand=st=>st?`<div class="state">${h(st.label)}</div>`:"";
+const riskBadge=c=>c.risk?`<span class="badge risk-${c.risk.lvl.toLowerCase()}" title="${h(c.risk.why.length?"Cut risk: "+c.risk.why.join(", "):"No cut signals")}">${c.risk.lvl} cut risk</span>`:"";
+function renderCars(){
+  scoreCars();
+  const cs=filtered();
+  $("#count").textContent=`${cs.length} of ${S.cars.length} cars`;
+  if(!cs.length){$("#results").innerHTML=`<div class="empty">No cars match. <button class="linkbtn" data-act="reset" type="button">Clear the search</button> or <button class="linkbtn" data-act="add" type="button">add one</button>.</div>`;return}
+  if(F.v==="table"){
+    $("#results").innerHTML=`<div class="tablewrap"><table><thead><tr><th data-sk="added">Car</th><th>Model</th><th class="r" data-sk="year">Year</th><th class="r" data-sk="miles">Miles</th><th class="r" data-sk="price">Asking</th><th>Trend</th><th class="r">Range seen</th><th class="r" data-sk="week">7 days</th><th class="r" data-sk="move">30 days</th><th class="r" data-sk="pos">vs median</th><th class="r" data-sk="vpd">Views/day</th><th class="r" data-sk="age">Days</th><th data-sk="risk">Cut risk</th><th>Status</th><th></th></tr></thead><tbody>${cs.map(c=>{const st=carState(c);return `<tr class="${st?"row-"+st.k:""}">
+      <td>${st?`<span class="schip s-${st.k}">${h(st.label)}</span>`:""}<a href="${h(c.url)}" target="_blank" rel="noopener">${h(c.name)}</a><span class="sub">${h([c.seller,c.location].filter(Boolean).join(", "))}</span></td>
+      <td class="muted" style="font-size:13px">${h(c.sector)}</td><td class="r f">${c.year??"–"}</td><td class="r f">${c.mileage!=null?c.mileage.toLocaleString("en-GB"):"–"}</td>
+      <td class="r f" style="font-size:19px">${gbp(c.price)}</td><td class="trend">${ispark(carSeries(c),{h:24})}</td><td class="r f" style="font-size:15px">${c.lo==null?"–":c.lo===c.hi?gbpk(c.lo):gbpk(c.lo)+"–"+gbpk(c.hi)}</td>
+      <td class="r">${mv(c.chg7)}</td><td class="r">${mv(c.chg30)}</td><td class="r f" style="font-size:15px">${c.pos==null?"–":pct(c.pos,0)}</td>
+      <td class="r f">${c.vpd!=null?Math.round(c.vpd):"–"}${Object.keys(c.spike).length?' <span class="spk"></span>':""}</td><td class="r f">${c.listedKnown?c.age:"–"}</td>
+      <td>${c.risk?`<span class="badge risk-${c.risk.lvl.toLowerCase()}" title="${h(c.risk.why.join(", ")||"No cut signals")}">${c.risk.lvl}</span>`:"–"}</td>
+      <td><span class="badge ${c.status}">${c.status}</span></td><td class="r"><button class="btn btn-ghost btn-sm" type="button" data-log="${c.id}">Log</button></td></tr>`}).join("")}</tbody></table></div>`;
+    return;
+  }
+  const phone=matchMedia("(max-width:760px)").matches, cap=phone&&!carsAll?12:cs.length, shown=cs.slice(0,cap);
+  $("#results").innerHTML=`<div class="cars">${shown.map(c=>{const st=carState(c);return `<article class="panel car${st?" state-"+st.k:""}">
+    ${stateBand(st)}
+    <div class="top"><span class="kicker">${h(c.sector)}</span><span style="display:flex;gap:6px">${live(c)?riskBadge(c):""}${c.status==="live"?'<span class="badge live">Live</span>':""}</span></div>
+    <h3><a href="${h(c.url)}" target="_blank" rel="noopener">${h(c.name)}</a></h3>
+    <div class="meta">${[c.year,c.mileage!=null?c.mileage.toLocaleString("en-GB")+" mi":null,[c.seller,c.location].filter(Boolean).join(", ")].filter(Boolean).map(h).join(" · ")}</div>
+    <div class="price"><b class="pricev">${gbp(c.price)}</b>${c.lo!=null&&c.lo!==c.hi?`<span class="dim" style="font-size:13px">has been ${gbp(c.lo)} to ${gbp(c.hi)}</span>`:""}</div>
+    ${ispark(carSeries(c),{h:32,label:"Asking price by day"})}
+    ${posTrack(c)}
+    <div class="stats"><div>${mv(c.chg7,"fig")}<span>7 days</span></div><div>${mv(c.chg30,"fig")}<span>30 days</span></div><div><b>${c.vpd!=null?Math.round(c.vpd):c.views!=null?c.views.toLocaleString("en-GB"):"–"}${Object.keys(c.spike).length?' <span class="spk" title="View spike"></span>':""}</b><span>${c.vpd!=null?"views/day":"views"}</span></div><div><b>${c.listedKnown?c.age:"–"}</b><span>days listed</span></div></div>
+    ${c.notes?`<p class="notes" title="${h(c.notes)}">${h(c.notes)}</p>`:""}
+    ${c.groups.length?`<div class="tags">${c.groups.map(g=>`<button class="tag" type="button" data-qg="${g}">${h(gName(g))}</button>`).join("")}</div>`:""}
+    <div class="acts"><a class="btn btn-ghost btn-sm" href="${h(c.url)}" target="_blank" rel="noopener">${live(c)?"Open advert ↗":"Last advert ↗"}</a><button class="btn btn-ghost btn-sm" type="button" data-log="${c.id}">Log price / views</button></div>
+  </article>`}).join("")}</div>${cap<cs.length?`<button class="btn btn-ghost" id="moreCars" type="button" style="margin:14px auto 0;display:flex">Show ${cs.length-cap} more</button>`:""}`;
+  $("#moreCars")?.addEventListener("click",()=>{carsAll=true;renderCars()});
+}
+let carsAll=false;
+function applyFilters(scroll){writeHash();renderCars();renderModels();renderGroups();if(scroll)$("#cars").scrollIntoView({behavior:"smooth",block:"start"})}
+
+/* ---------- GitHub requests ---------- */
+const issueUrl=(tpl,title,fields)=>{const p=new URLSearchParams({template:tpl,title});for(const[k,v]of Object.entries(fields))if(v!=null&&v!=="")p.set(k,v);return `https://github.com/${S.repo}/issues/new?${p}`};
+function openAdd(){
+  const d=$("#dAdd"),f=$("#fAdd");f.reset();$("#addErr").textContent="";
+  $("#addSector").innerHTML=S.sectors.map(s=>`<option>${h(s)}</option>`).join("");
+  $("#addGroups").innerHTML=S.groups.map(g=>`<label><input type="checkbox" value="${h(g.name)}">${h(g.name)}</label>`).join("")||`<span class="dim">No groups yet</span>`;
+  d.showModal();
+  f.onsubmit=e=>{if(e.submitter?.value!=="ok")return;e.preventDefault();
+    const x=Object.fromEntries(new FormData(f));
+    const dup=S.cars.find(c=>c.url.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"")===x.url.trim().replace(/^https?:\/\/(www\.|www-cdn\.)?/,"").split("?")[0].replace(/\/$/,""));
+    if(dup){$("#addErr").textContent=`Already tracked as "${dup.name}".`;return}
+    x.groups=$$("#addGroups input:checked").map(i=>i.value).join(", ");
+    window.open(issueUrl("add-car.yml","Add: "+x.name,x),"_blank","noopener");d.close()};
+}
+function openLog(id){
+  const c=S.cars.find(c=>c.id===id),d=$("#dLog"),f=$("#fLog");f.reset();
+  $("#logKick").textContent=c.sector;$("#logTitle").textContent=c.name;
+  $("#logSub").innerHTML=`<a href="${h(c.url)}" target="_blank" rel="noopener">Open the advert ↗</a>, read today's price and views, then continue. Added by ${h(c.added_by)}.`;
+  f.price.placeholder=c.price??"";f.views.placeholder=c.views??"";
+  const sn=c.snaps.slice().reverse();
+  $("#logHist").innerHTML=sn.length?`<table><thead><tr><th>Day</th><th class="r">Asking</th><th class="r">Views</th><th>Status</th><th>By</th></tr></thead><tbody>${sn.map(s=>`<tr><td>${fmtD(s.day)}</td><td class="r f">${gbp(s.price)}</td><td class="r f">${s.views??"–"}</td><td>${h(s.status||"")}</td><td class="dim">${h(s.by||s.source)}</td></tr>`).join("")}</tbody></table>`:"";
+  d.showModal();
+  f.onsubmit=e=>{if(e.submitter?.value!=="ok")return;e.preventDefault();
+    const x=Object.fromEntries(new FormData(f));
+    window.open(issueUrl("log-update.yml",`Log: ${c.name}`,{car:`#${c.id} ${c.name}`,price:x.price,views:x.views,note:x.note,status:x.status==="No change"?"":x.status}),"_blank","noopener");d.close()};
+}
+function openGroup(gid){
+  const g=S.groups.find(x=>x.id===gid),d=$("#dGroup"),f=$("#fGroup");f.reset();
+  $("#grpTitle").textContent=g?"Edit group":"New group";
+  if(g){f.name.value=g.name;f.description.value=g.description||""}
+  const by={};S.cars.forEach(c=>(by[c.sector]??=[]).push(c));
+  $("#grpCars").innerHTML=Object.entries(by).map(([s,cs])=>`<div class="sec">${h(s)}</div>`+cs.map(c=>`<label><input type="checkbox" value="${c.id}" ${g&&c.groups.includes(g.id)?"checked":""}>${h(c.name)}<span class="p">${gbpk(c.price)}</span></label>`).join("")).join("");
+  d.showModal();
+  f.onsubmit=e=>{if(e.submitter?.value!=="ok")return;e.preventDefault();
+    const cars=$$("#grpCars input:checked").map(i=>{const c=S.cars.find(c=>c.id===+i.value);return `#${c.id} ${c.name}`}).join("\n");
+    window.open(issueUrl("group.yml","Group: "+f.name.value,{name:f.name.value,description:f.description.value,cars}),"_blank","noopener");d.close()};
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-act],[data-qm],[data-qg],[data-editg],[data-log],[data-row],[data-m],[data-r],[data-v],[data-sk]");if(!t)return;
+  const ds=t.dataset;
+  if(ds.act==="add")openAdd();
+  else if(ds.act==="group")openGroup();
+  else if(ds.act==="reset")$("#reset").click();
+  else if(ds.editg){e.stopPropagation();openGroup(+ds.editg)}
+  else if(ds.log)openLog(+ds.log);
+  else if(ds.qm){F.m=F.m===ds.qm&&t.matches(".model")?"":ds.qm;syncInputs();applyFilters(true)}
+  else if(ds.qg){F.g=F.g==ds.qg&&t.matches(".group")?"":ds.qg;syncInputs();applyFilters(true)}
+  else if(ds.row){openRows.has(ds.row)?openRows.delete(ds.row):openRows.add(ds.row);renderHeat()}
+  else if(ds.m){heatMode=ds.m;$$("#heatMode button").forEach(b=>b.classList.toggle("on",b===t));renderHeat()}
+  else if(ds.r){heatBy=ds.r;openRows.clear();$$("#heatRows button").forEach(b=>b.classList.toggle("on",b===t));renderHeat()}
+  else if(ds.v){F.v=ds.v;syncInputs();applyFilters()}
+  else if(ds.sk){const cur=F.sort.split("-");F.sort=ds.sk+"-"+(cur[0]===ds.sk&&cur[1]==="asc"?"desc":"asc");syncInputs();applyFilters()}
+});
+document.addEventListener("keydown",e=>{const g=e.target.closest?.(".group");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();g.click()}
+  if(e.key==="/"&&!e.target.closest("input,textarea,select")){e.preventDefault();$("#q").focus()}});
+$("#heroSearch").onsubmit=e=>{e.preventDefault();F.q=$("#heroQ").value.trim();syncInputs();applyFilters(true)};
+let deb;const bind=(id,k)=>$(id).addEventListener("input",e=>{F[k]=e.target.value.trim();clearTimeout(deb);deb=setTimeout(()=>applyFilters(),150)});
+bind("#q","q");bind("#pMin","pmin");bind("#pMax","pmax");bind("#yMin","ymin");bind("#yMax","ymax");bind("#mMax","mmax");
+for(const[id,k]of[["#fModel","m"],["#fGroup","g"],["#fStatus","st"],["#sort","sort"]])$(id).addEventListener("change",e=>{F[k]=e.target.value;applyFilters()});
+$("#fToggle").onclick=()=>{const f=$("#finder");f.classList.toggle("closed");$("#fToggle").textContent=f.classList.contains("closed")?"Filters":"Hide filters"};
+$("#reset").onclick=()=>{Object.assign(F,{q:"",m:"",g:"",st:"",pmin:"",pmax:"",ymin:"",ymax:"",mmax:"",sort:"price-asc"});$("#heroQ").value="";syncInputs();applyFilters()};
+$("#share").onclick=async()=>{writeHash();try{await navigator.clipboard.writeText(location.href);$("#share").textContent="Copied"}catch(e){$("#share").textContent="Copy failed"}setTimeout(()=>$("#share").textContent="Copy search link",1600)};
+const tip=$("#tip");
+$("#heatGrid").addEventListener("mousemove",e=>{const i=e.target.closest("i[data-t]");if(!i){tip.hidden=true;return}tip.textContent=i.dataset.t;tip.hidden=false;tip.style.left=Math.min(innerWidth-310,e.clientX+12)+"px";tip.style.top=e.clientY+14+"px"});
+$("#heatGrid").addEventListener("mouseleave",()=>tip.hidden=true);
+
+function start(d,who){
+  S=d;S.cars.forEach(enrich);
+  document.documentElement.classList.remove("locked");
+  $("#signOut").title=`Signed in as ${who}. Sign out on this device`;
+  $("#fModel").innerHTML=`<option value="">All</option>`+S.sectors.filter(s=>S.cars.some(c=>c.sector===s)).map(s=>`<option>${h(s)}</option>`).join("");
+  $("#fGroup").innerHTML=`<option value="">All</option>`+S.groups.map(g=>`<option value="${g.id}">${h(g.name)}</option>`).join("");
+  const deep=readHash();syncInputs();
+  scoreCars();renderHero();renderMovers();renderNewList();renderPriceMap();
+  $("#nlMore").onclick=()=>{nlAll=!nlAll;renderNewList()};renderHeat();renderModels();renderOutlook();renderGroups();renderCars();
+  $("#moreMovers").onclick=()=>{moversAll=!moversAll;renderMovers()};
+  $("#foot").textContent=`Gated · ${S.cars.length} cars tracked · signed in as ${who} · prices and views read from the live adverts each morning at 6:30. A blank means the advert does not show it.`;
+  if(deep)$("#cars").scrollIntoView();
+}
+
+/* ---------- sign-in ----------
+   The data is published only as data.enc, encrypted with AES-256-GCM under a random key that changes on every
+   publish. keys.json holds that key sealed once per user, under a key derived from their password
+   (PBKDF2-SHA256, 600,000 rounds, per-user salt). Signing in derives that key here, in the browser, unseals the
+   data key and decrypts. Nothing is sent to any server. "Keep me signed in" stores the derived key in this
+   browser's IndexedDB as a non-extractable WebCrypto key: the page can use it, but it can't be read back out. */
+const te=new TextEncoder(), td=new TextDecoder();
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+async function slotId(name){return hex(await crypto.subtle.digest("SHA-256",te.encode("gated-slot|"+name))).slice(0,24)}
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open("gated",1);r.onupgradeneeded=()=>r.result.createObjectStore("keys");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbDo(mode,fn){const db=await idb();return new Promise((res,rej)=>{const tx=db.transaction("keys",mode),st=tx.objectStore("keys"),q=fn(st);tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>rej(tx.error)})}
+const remembered=()=>idbDo("readonly",st=>st.get("me")).catch(()=>null);
+const remember=v=>idbDo("readwrite",st=>st.put(v,"me"));
+const forget=()=>idbDo("readwrite",st=>st.delete("me")).catch(()=>{});
+let SEALED=null;
+async function sealed(){if(!SEALED){const [k,d]=await Promise.all(["keys.json","data.enc"].map(f=>fetch(f,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("fetch");return r.json()})));SEALED={k,d}}return SEALED}
+async function openWith(kek,slot){
+  const {k,d}=await sealed(), sl=k.slots[slot];
+  if(!sl||k.build!==d.build)throw new Error("nokey");
+  const raw=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(sl.iv),additionalData:te.encode("gated-key|"+k.build)},kek,unb64(sl.key));
+  const dk=await crypto.subtle.importKey("raw",raw,{name:"AES-GCM"},false,["decrypt"]);
+  const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(d.iv),additionalData:te.encode("gated-data|"+d.build)},dk,unb64(d.data));
+  return JSON.parse(td.decode(plain));
+}
+async function signIn(name,pw){
+  const {k}=await sealed(), slot=await slotId(name), sl=k.slots[slot];
+  // derive anyway for unknown users, so a wrong username takes as long as a wrong password
+  const salt=sl?unb64(sl.salt):crypto.getRandomValues(new Uint8Array(16)), it=sl?sl.iterations:600000;
+  const base=await crypto.subtle.importKey("raw",te.encode(pw),"PBKDF2",false,["deriveKey"]);
+  const kek=await crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:it,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  if(!sl)throw new Error("nokey");
+  return {kek,slot,data:await openWith(kek,slot)};
+}
+$("#gateForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const name=$("#gUser").value.trim().toLowerCase(), pw=$("#gPass").value.trim(), btn=$("#gGo");
+  if(!name||!pw)return;
+  btn.disabled=true;btn.textContent="Unlocking…";$("#gErr").textContent="";
+  try{
+    const r=await signIn(name,pw);
+    if($("#gKeep").checked)await remember({name,slot:r.slot,kek:r.kek}).catch(()=>{});
+    $("#gPass").value="";start(r.data,name);
+  }catch(err){
+    $("#gErr").textContent=err.message==="fetch"?"Couldn't reach the site. Check your connection and try again.":"That username and password didn't match. Check them and try again.";
+    await new Promise(r=>setTimeout(r,1500));
+  }finally{btn.disabled=false;btn.textContent="Sign in"}
+});
+$("#signOut").onclick=async()=>{await forget();SEALED=null;S=null;location.hash="";location.reload()};
+(async()=>{
+  const me=await remembered();
+  if(me&&me.kek){try{start(await openWith(me.kek,me.slot),me.name);return}catch(e){await forget()}}
+  $("#gUser").focus();
+})();
+</script>
+</body>
+</html>
