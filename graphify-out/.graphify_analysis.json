@@ -1,0 +1,39 @@
+{
+  "communities": {
+    "0": [
+      "unlock_openwith",
+      "unlock_signin",
+      "unlock_unlock"
+    ],
+    "1": [
+      "unlock",
+      "unlock_idbdo"
+    ]
+  },
+  "cohesion": {
+    "0": 1.0,
+    "1": 1.0
+  },
+  "gods": [
+    {
+      "id": "unlock_openwith",
+      "label": "openWith()",
+      "degree": 3
+    },
+    {
+      "id": "unlock_signin",
+      "label": "signIn()",
+      "degree": 3
+    },
+    {
+      "id": "unlock_unlock",
+      "label": "unlock()",
+      "degree": 3
+    }
+  ],
+  "surprises": [],
+  "tokens": {
+    "input": 0,
+    "output": 0
+  }
+}

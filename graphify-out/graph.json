@@ -1,0 +1,134 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "label": "unlock.js",
+      "file_type": "code",
+      "source_file": "unlock.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "unlock",
+      "community": 1,
+      "norm_label": "unlock.js"
+    },
+    {
+      "label": "idbDo()",
+      "file_type": "code",
+      "source_file": "unlock.js",
+      "source_location": "L15",
+      "_origin": "ast",
+      "id": "unlock_idbdo",
+      "community": 1,
+      "norm_label": "idbdo()"
+    },
+    {
+      "label": "openWith()",
+      "file_type": "code",
+      "source_file": "unlock.js",
+      "source_location": "L21",
+      "_origin": "ast",
+      "id": "unlock_openwith",
+      "community": 0,
+      "norm_label": "openwith()"
+    },
+    {
+      "label": "signIn()",
+      "file_type": "code",
+      "source_file": "unlock.js",
+      "source_location": "L28",
+      "_origin": "ast",
+      "id": "unlock_signin",
+      "community": 0,
+      "norm_label": "signin()"
+    },
+    {
+      "label": "unlock()",
+      "file_type": "code",
+      "source_file": "unlock.js",
+      "source_location": "L36",
+      "_origin": "ast",
+      "id": "unlock_unlock",
+      "community": 0,
+      "norm_label": "unlock()"
+    }
+  ],
+  "links": [
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "unlock.js",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "unlock",
+      "target": "unlock_idbdo",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "unlock.js",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "unlock",
+      "target": "unlock_openwith",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "unlock.js",
+      "source_location": "L28",
+      "weight": 1.0,
+      "source": "unlock",
+      "target": "unlock_signin",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "unlock.js",
+      "source_location": "L36",
+      "weight": 1.0,
+      "source": "unlock",
+      "target": "unlock_unlock",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "unlock.js",
+      "source_location": "L34",
+      "weight": 1.0,
+      "source": "unlock_signin",
+      "target": "unlock_openwith",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "unlock.js",
+      "source_location": "L40",
+      "weight": 1.0,
+      "source": "unlock_unlock",
+      "target": "unlock_openwith",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "unlock.js",
+      "source_location": "L49",
+      "weight": 1.0,
+      "source": "unlock_unlock",
+      "target": "unlock_signin",
+      "confidence_score": 1.0
+    }
+  ],
+  "hyperedges": [],
+  "built_at_commit": "7851dbda0e5f112e51c0de30e40919620042e81d"
+}
